@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空调核价单 · 奉化雾境公寓</title>
+<style>
+:root{--pine:#17483f;--paper:#f6f4ef;--ink:#243a35;--muted:#5d6c65;--light:#d6ddd5;--accent:#a7472f;--white:#fffef9;--soft:#e3eee7}
+*{box-sizing:border-box}html{color-scheme:light;overflow-wrap:anywhere}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,a{font:inherit;color:inherit}button,a,input{touch-action:manipulation}button,a{cursor:pointer}button{border:0;background:none;border-radius:7px;white-space:nowrap;padding:8px 13px}button:hover,a:hover{color:var(--accent)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b45636;outline-offset:3px}a{color:var(--pine);text-underline-offset:4px}
+[hidden]{display:none!important}main{max-width:1160px;margin:auto;padding:0 38px 54px}.bar,.intro,.controls,.section-title,.switch,.tags,.rowhead,.device,.pricing,.author,.baseline{display:flex;align-items:center}.bar,.intro,.section-title,.rowhead,.pricing,.author,.baseline{justify-content:space-between;gap:15px}.bar{padding:17px 0;border-bottom:1px solid var(--light);font-size:14px}.back{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600}.controls{gap:4px}svg{vertical-align:middle;flex-shrink:0}.controls button{display:flex;align-items:center;gap:6px}.controls button:hover{background:var(--soft)}.controls .export{background:var(--pine);color:#fff}.controls .export:hover{background:#296858;color:#fff}.intro{margin:23px 0 18px}.intro h1{margin:0;font-weight:650;letter-spacing:.03em;font-size:clamp(27px,3vw,36px);line-height:1.18;color:var(--pine)}.intro p{margin:7px 0 0;color:var(--muted);font-size:13px}.switch{background:#e8e9e2;gap:2px;padding:4px;border-radius:10px;font-size:14px}.switch [aria-pressed=true]{background:var(--white);color:var(--pine);font-weight:650;box-shadow:0 2px 5px #173c3210}
+.summary{display:grid;grid-template-columns:1fr .92fr;align-items:stretch;border-radius:17px;overflow:hidden;background:var(--pine);color:#fff}.summary h2,.summary p,.summary strong{margin:0}.total,.compare{padding:22px clamp(17px,2.5vw,32px);position:relative}.total{display:flex;align-items:center;justify-content:space-between;gap:10px}.total h2{color:#e2eee7;font-size:15px;font-weight:500}.total p{font-size:14px;color:#d7e4dd;line-height:1.5}.total strong{display:block;font-size:clamp(32px,4vw,46px);letter-spacing:-.025em;line-height:1.21;margin:7px 0 10px;font-weight:610}.sketch{width:25%;max-width:135px;color:#f0fbf5;opacity:.88}
+.compare{display:grid;gap:9px;background:#103c35;align-content:center}.compare .pricing{line-height:1.4}.compare .pricing span{color:#e1eee7;font-size:14px}.compare .pricing b{font-size:18px;font-weight:600;white-space:nowrap}.compare .pricing:last-of-type b{color:#ffcdac}.compare p{color:#c2d6ce;font-size:12px;line-height:1.55}
+.section-title{margin:26px 0 12px;align-items:baseline}.section-title h2,section>h2{font-size:20px;color:var(--pine);font-weight:650;margin:0}.section-title>span,.helper{font-size:13px;color:var(--muted)}.helper{margin:10px 0 0}
+.ledger{background:var(--white); border-radius:13px; overflow:hidden}.line{display:grid;align-items:center;grid-template-columns:1.35fr 2.06fr 1.12fr 1.26fr 1.25fr;gap:12px;padding:14px 23px}.heads{background:#e8ece5;font-size:13px;color:#486257;font-weight:550;padding-block:10px}.heads>span:nth-child(n+3),.sum{text-align:right}.heads>span:nth-child(3){padding-right:9px}.heads>span:nth-child(4){padding-right:17px}.room+.room{border-top:1px solid var(--light)}.room h3,.room p{margin:0}.room h3{font-size:16px;font-weight:650}.room small{display:block;color:var(--muted);font-size:12px;line-height:1.55}.room .model{font-size:14px;font-weight:600}.room .model small{font:13px/1.55 "Segoe UI",sans-serif}.room .sum{font-size:18px;color:var(--pine);font-weight:650;white-space:nowrap}.price{text-align:right}.tinytag{display:none}.phase-label{background:#faecdf;color:#96442b;border-radius:4px;padding:2px 6px;font-size:12px;margin-left:6px;white-space:nowrap}
+input{background:#fffffd;border:1px solid #cbd5cd;border-radius:6px;padding:6px 9px;width:100%;min-width:0;line-height:1.6;text-align:right;color:#183e36;font-size:15px;outline-offset:0;font-variant-numeric:tabular-nums}input:hover{border-color:#648477}input:focus-visible{outline-width:2px;outline-offset:0}input[aria-invalid=true]{border-color:var(--accent);background:#fff1e5}.price input{max-width:114px}.price input:disabled{color:#6f756d;background:#f5f4f0}.itemfees{text-align:right}.expand{display:inline-flex;padding:3px 1px 3px 8px;align-items:center;justify-content:flex-end;gap:4px;line-height:1.3;font-weight:600;min-width:95px;color:var(--pine)}.expand:hover{background:var(--soft)}.expand>span{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.expand small{font-weight:400;color:var(--accent)}.expand svg{width:14px;height:14px}.expand[aria-expanded=true] svg{transform:rotate(180deg)}
+.sheet{background:#f2f5ef; padding:15px 24px 20px}.sheet h4{font-size:15px;margin:0}.sheet .switch{font-size:13px;background:#dfe7de;padding:3px}.sheet .switch button{padding:6px 10px}.sheet .rowhead{margin-bottom:12px}.note,.fields label{font-size:13px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}.fields input{display:block;margin-top:5px;background:white}.sheet .eq{margin-top:9px;font-size:13px;color:var(--pine)}.sheet .custom{margin-top:6px;font-size:13px;display:flex;gap:14px;align-items:center;color:var(--muted);flex-wrap:wrap}.custom input{max-width:100px;margin-left:9px}.unavailable{opacity:.72}.tfoot{background:#e9efe7; color:var(--pine); font-weight:650}.tfoot span{white-space:nowrap;text-align:right}.tfoot span:first-child{text-align:left;grid-column:span 2}.tfoot span:last-child{font-size:18px}
+.error{color:var(--accent);background:#feeddf;border-radius:6px;padding:10px 14px;font-size:14px}.baseline{padding:18px 0 18px;border-bottom:1px solid #d4d9d0;align-items:baseline;flex-wrap:wrap}.baseline div{display:flex;align-items:baseline;gap:7px}.baseline label,.baseline small{color:var(--muted);font-size:13px}.baseline b{font-size:16px}.baseline strong{color:var(--pine)}.details{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin:23px 0}.details h2{font-size:16px;margin:0 0 7px}.details p,.details ol{font-size:13px;color:#52635b;margin:5px 0}.details ol{padding-left:18px}.details li{padding-bottom:4px}.links{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:13px;margin:10px 0}.links a{white-space:nowrap}.author{border-top:1px solid #d5dbd2;color:#5e6e65;font-size:12px;padding-top:13px}
+.print-only{display:none}
+@media(max-width:930px){.sketch{display:none}.line{gap:9px;padding:12px 12px;grid-template-columns:1.2fr 1.86fr 1.1fr 1.22fr 1.2fr}main{padding:0 20px 45px}.line .sum,.tfoot span:last-child{font-size:16px}.sheet{padding:12px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.summary{grid-template-columns:.86fr 1fr}}
+@media(max-width:710px){main{padding:0 15px 35px}.bar{padding:11px 0;font-size:13px;gap:6px}.bar .back{gap:3px}.bar .controls{gap:1px}.bar button{padding:7px 8px}.bar .controls svg{display:none}.intro{display:block;margin:19px 0 15px}.intro .switch{margin-top:13px;width:100%}.switch button{flex:1}.summary{display:block;border-radius:12px}.total{padding:16px 18px}.total strong{font-size:33px;margin:3px 0 7px}.sketch{display:block;width:24%;max-width:110px}.total p,.compare .pricing span,.compare p{font-size:12px}.compare{padding:13px 18px;gap:4px}.compare .pricing b{font-size:15px}.section-title{display:block;margin-top:20px}.section-title h2{font-size:18px}.section-title span{font-size:12px}.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;padding:15px 12px}.heads{display:none}.line .place{grid-column:span 1}.line .model{grid-column:span 2;text-align:right}.line .price{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between}.line .price input{padding:6px;font-size:16px;max-width:none}.itemfees{text-align:center}.expand{min-width:0;padding:5px 0;gap:1px}.expand>span{align-items:center;gap:0}.expand small{font-size:11px}.tinytag{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-bottom:2px}.line .sum{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}.line .sum output{margin:auto 0}.phase-label{padding:1px 3px;margin-left:2px;font-size:11px}.sheet .rowhead{display:block}.sheet .switch{width:fit-content;margin-top:8px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields input{font-size:16px}.sheet .custom{gap:6px}.tfoot{display:flex;justify-content:space-between;gap:3px;font-size:14px}.tfoot .subtotal{display:none}.baseline{display:grid;grid-template-columns:auto auto;gap:6px;justify-content:space-between}.baseline div{display:block}.baseline div:last-child{grid-column:span 2;display:flex}.baseline label,.baseline small{display:block;margin:0}.details{grid-template-columns:1fr;gap:16px;margin:18px 0}.author{align-items:start;flex-wrap:wrap;gap:3px}.back svg{width:14px}}
+@media(max-width:380px){.bar .back{font-size:12px}.bar .controls button{padding-inline:6px}.total strong{font-size:29px}.sketch{display:none}.line .model small{font-size:12px}.room .model,.room h3{font-size:14px}.line{padding-inline:10px}.line .sum,.tfoot span:last-child{font-size:15px}.sheet .switch button{padding-inline:8px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body,main{padding:0;margin:0;background:white;color:#1c352c;font-size:10pt;font-family:"Microsoft YaHei",sans-serif}body *{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{max-width:none}.bar,.switch,.helper,.sketch,.heads .tinytag,.tinytag,.sheet,.expand svg,.links,.controls,.author,.no-print{display:none!important}.print-only{display:block}.intro{display:flex;margin:0 0 10px}.intro h1{font-size:22pt}.intro p{font-size:9pt;margin:5px 0 0}.summary{display:grid;grid-template-columns:1fr 1.17fr;border-radius:7px}.total,.compare{padding:12px 13px}.compare{gap:4px}.total h2,.total p,.compare .pricing span,.compare p,.compare .pricing b{font-size:9pt}.total strong{font-size:22pt;margin:6px 0}.section-title{margin:11px 0 8px}.section-title h2{font-size:12pt}.section-title span{display:none}.line{display:grid;grid-template-columns:1.22fr 1.83fr 1fr 1.2fr 1.15fr;gap:6px;padding:8px 10px}.line .place,.line .model,.line .price,.line .sum,.line .itemfees{text-align:inherit;grid-column:auto;display:block}.line .price,.line .sum,.line .itemfees{text-align:right}.line .model,.line .model small,.line h3,.line .sum,.tfoot span,.room small,.expand{font-size:9pt}.line input{font:inherit;background:none;color:inherit;border:0;padding:0 3px}.expand{display:inline-flex;padding:0;justify-content:flex-end;white-space:normal}.expand>span{align-items:end}.tfoot span:first-child{grid-column:span 2}.tfoot .subtotal{display:block}.baseline,.baseline div,.baseline div:last-child{display:flex;flex-wrap:nowrap;gap:6px}.baseline{padding-block:10px}.baseline small,.baseline label,.baseline b,.baseline strong{font-size:8.5pt}.details{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.details h2{font-size:11pt}.details li,.details p,.details ol,.print-only{font-size:8.5pt;line-height:1.48}.print-only p{margin:3px 0}.room,.details,.summary,.print-only{break-inside:avoid}.error:not([hidden]){display:block;font-size:13pt}}
+.pick{display:flex;gap:12px;margin:10px 0 16px;align-items:center;flex-wrap:wrap}.pick small{color:#506c61;line-height:1.7;font-size:13px;flex:1 1 295px}
+@media print{.pick{display:none}}
+.vendor a{font-weight:600;text-decoration:none;text-underline-offset:3px}@media print{.vendor{display:none}}</style><style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
+<style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+</head><body>
+<main>
+<nav class="bar"><a href="空调方案.html" id="back" class="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 10H3M10 3L3 10l7 7"/></svg>返回空调方案</a>
+<div class="controls"><button id="reset">复位</button><button id="print"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 5V1h8v4M5 13H2V5h14v8h-3M5 10h8v7H5zM12 7.5h2"/></svg>打印</button><button id="export" class="export"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 1v11M5 8l4 4 4-4M2 12v4h14v-4"/></svg>导出 CSV</button></div></nav>
+<div class="intro"><div><h1>空调核价单</h1><p>宁波奉化 · 雾境公寓 V15　/　人民币元</p></div><div class="switch" role="group" aria-label="选择本期采购台数"><button id="four" aria-pressed="true">四台一起装</button><button id="three" aria-pressed="false">先装三台，次卧预留</button></div></div>
+<section class="summary" aria-label="预算概览">
+<div class="total"><div aria-live="polite"><h2 id="caption"></h2><strong id="all"></strong><p id="addition"></p></div>
+<svg class="sketch" viewBox="0 0 160 109" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke-width="1.7" d="M13 34Q13 26 21 25l117-18q5-1 8 5l5 7v35q0 4-6 6L25 76q-7 1-11-6L9 59q-2-5-1-13l5-12Z"/><path d="M14 32q-2 5 3 8l6 3v24q0 5 5 5l119-16q3 0 3-4M23 43l127-19M15 30l117-18M17 33l117-18M20 36l118-18M21 39l120-18M23 68l127-17M32 62l108-16-1 5L33 66Z"/><path stroke-width="2.1" stroke="#f9b38e" d="M128 35l8-1"/><path d="M52 78q3 9-8 18m27-21q3 9-8 18m27-21q3 9-8 18m28-21q3 9-8 18m27-21q3 9-8 18"/></svg></div>
+<div class="compare"><div class="pricing"><span id="differenceLabel">四台设备比旧表推荐价省</span><b id="difference"></b></div><div class="pricing"><span>本期推迟的设备款</span><b id="deferred"></b></div><p id="fineprint"></p></div>
+</section>
+<div class="section-title"><h2>分房间核价</h2><span>改设备单价，点「安装明细」录入商家费用。</span></div>
+<div class="pick"><div class="switch" role="group" aria-label="切换主卧和电竞房两台参考机型"><button id="basePick">华凌 · 35 型</button><button id="altPick">创维 · 33 型</button></div><small id="compareTag"></small></div>
+<section class="ledger" aria-label="各房间采购清单">
+<div class="line heads"><span>空间 / 面积</span><span>机型 / 本期数量</span><span>设备单价</span><span>安装及预留</span><span>本期小计</span></div>
+<div id="rooms"></div>
+<div class="line tfoot"><span id="quantity"></span><span class="subtotal" id="devices"></span><span class="subtotal" id="installation"></span><span id="sum"></span></div>
+</section>
+<p id="warning" class="error" role="alert" hidden></p>
+<p class="helper">安装预留仅作预算。切换到「按商家报价」后，逐项金额会替代本房间预留。商家已包的费用填 0。离开前请导出保存。</p>
+<div class="print-only" id="printRows"></div>
+<div class="baseline"><div><label>V6 推荐设备款</label><b id="v6Base"></b></div><div><label>V6 低位设备款</label><b>¥9,810</b></div><div><small id="lowLabel">四台设备比旧表低位省</small><strong id="low"></strong></div></div>
+<div class="details">
+<section><h2>拿报价时，问清三件事</h2><p class="vendor"><a href="全屋商家询价单.pdf" target="_blank" rel="noopener">下载商家询价单 ↗</a>　附户型机位与分项填写表，不含预设价格。</p><ol>
+<li>核对型号后缀、库存和送装范围。请商家拆分裸机价与安装费，确认报价是否依赖活动、换新或补贴。</li>
+<li>逐台问清标配管长、超长计价及不足一米如何收费。打孔、支架、高空费按现场算，同一笔费用只记一次。</li>
+<li>请物业和安装方核对规划外机位、可容纳台数、孔位、冷凝水排放和供电。次卧缓装时，应把已含在水电合同里的预留费扣掉。</li>
+</ol></section>
+<section><h2>参考价与适用条件</h2>
+<p>设备初值来自京东 2026 年 12 月 18 日选购页，奉化库存、到手价和安装费待确认，未额外抵扣补贴。1.5 匹款在美的商城显示已下架，请复核京东在售情况，缺货时按同档替代机型重报。</p>
+<p>旧表取自 V6《奉化全屋报价》第 64、65 行，仅比较设备。房间面积取自参考户型，实际匹数需结合日晒、保温和双机发热复核。</p>
+<div class="links"><a href="https://dir.jd.com/guide/jd-geo-guide-3-pi-kong-tiao-gua-ji-gao-xing-jia-bi-v1" target="_blank" rel="noopener">京东 3 匹</a><a href="https://dir.jd.com/guide/jd-geo-guide-1-5-pi-da-1-pi-kong-tiao-v1" target="_blank" rel="noopener">京东 1.5 匹</a><a href="https://dir.jd.com/guide/jd-geo-guide-1-pi-gua-ji-kong-tiao-v1" target="_blank" rel="noopener">京东 1 匹</a><a href="https://m.midea.cn/detail/index?itemid=10000000004007311038129" target="_blank" rel="noopener">美的商城安装说明</a></div>
+</section>
+</div>
+<div class="author"><span>全屋壁挂式分体空调 · 设备与安装</span><span>本页可离线核价，资料链接需联网。</span></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id)
+const units=[
+ ['客餐厅','35.5','华凌','3','KFR-72GW/N8HA1Pro','3999.00','400'],
+ ['主卧','12.7','华凌','1.5','KFR-35GW/N8HA1Ⅲ-P','1548.30','250'],
+ ['电竞房','7.3','华凌','1.5','KFR-35GW/N8HA1Ⅲ-P','1548.30','250'],
+ ['次卧','8','康佳','1','KFR-25GW/N5B10','1297.90','200']
+]
+const initialTier=new URLSearchParams(location.search).get('tier')==='alt'?1:0
+let tier=initialTier
+const options=[['华凌','KFR-35GW/N8HA1Ⅲ-P','1548.30'],['创维','KFR-33GW/V3AA1A-N1MA','1399.00']]
+let selections=[null,null]
+function switchPair(next,reset=false){
+ if(!reset&&tier===next)return
+ if(!reset)selections[tier]=[1,2].map(i=>({val:at(i,'price').value,installed:quoted[i],fields:['reserve',...charges.map(c=>c[0])].map(k=>[k,at(i,k).value])}))
+ tier=next
+ const [brand,model,price]=options[tier]
+ for(const i of [1,2]){
+  units[i][2]=brand;units[i][4]=model;units[i][5]=price
+  if(reset)continue
+  const last=selections[tier]?.[i-1]
+  at(i,'tagBrand').textContent=brand;at(i,'tagModel').textContent=model
+  at(i,'price').value=last?.val??price
+  quoted[i]=last?.installed??false
+  for(const [k,v] of (last?.fields??[['reserve',units[i][6]],...charges.map(t=>[t[0],'0'])]))at(i,k).value=v
+ }
+ $('basePick').setAttribute('aria-pressed',String(!tier));$('altPick').setAttribute('aria-pressed',String(!!tier))
+ show('compareTag',tier?'两台换成创维 33 型，按初始价合计再低 298.60 元。核实冷量及安装条件，模型仍按 35 型示意。':'只切换主卧和电竞房。两套输入在本页分别保留，安装费也可分开填写。')
+ if(!reset)calc()
+}
+const charges=[['m','额外管长（米）'],['rate','加管单价（元/米）'],['hole','打孔合计（元）'],['shelf','支架合计（元）'],['high','高空合计（元）'],['other','其他合计（元）']]
+const initial=new URLSearchParams(location.search).get('phase')==='3'?3:4
+let phase=initial, quoted=[false,false,false,false]
+const money=v=>v==null?'—':'¥'+(v/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const dec=v=>(v/100).toFixed(2)
+const key=(i,s)=>s+'-'+i, at=(i,s)=>$(key(i,s)), show=(id,v)=>$(id).textContent=v
+function input(i,id,title,val){
+ return '<input type="text" inputmode="decimal" maxlength="9" autocomplete="off" aria-label="'+units[i][0]+title+'" id="'+key(i,id)+'" value="'+val+'">'
+}
+function build(){
+ $('rooms').innerHTML=units.map(([name,area,brand,power,model,price,reserve],i)=>`
+ <article class="room">
+ <div class="line"><div class="place"><h3>${name}<span class="phase-label" hidden id="tag-${i}">预留</span></h3><small>${area} ㎡</small></div>
+ <div class="model"><span id="tagBrand-${i}">${brand}</span> ${power} 匹　<span id="qty-${i}"></span><small id="tagModel-${i}">${model}</small></div>
+ <div class="price"><span class="tinytag">设备单价</span>${input(i,'price','设备单价',price)}</div>
+ <div class="itemfees"><span class="tinytag">安装及预留</span><button class="expand" id="expand-${i}" aria-expanded="false" aria-controls="sheet-${i}"><span><output id="charge-${i}"></output><small id="status-${i}">安装明细</small></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6l5 5 5-5"/></svg></button></div>
+ <div class="sum"><span class="tinytag">本期小计</span><output id="amount-${i}"></output></div></div>
+ <div class="sheet" id="sheet-${i}" hidden>
+ <div id="full-${i}"><div class="rowhead"><h4>${name}安装明细</h4><div class="switch" role="group" aria-label="${name}安装核价方式"><button id="budget-${i}">按预算预留</button><button id="quote-${i}">按商家报价</button></div></div>
+ <div id="reserveRow-${i}" class="custom"><label>预留金额（元）${input(i,'reserve','安装预留金额',reserve)}</label><span>未量房时的估算，实际以安装订单为准。</span></div>
+ <div id="items-${i}" hidden><div class="fields">${charges.map(([id,title])=>'<label>'+title+input(i,id,title,'0')+'</label>').join('')}</div><p class="eq" id="eq-${i}"></p>
+ <p class="note">输入超出标配的计费管长和每米单价。若有安装一口价，填入「其他合计」，其他栏填 0。</p></div></div>
+ ${i===3?'<div id="provision" hidden><h4>次卧只做前期预留</h4><div class="custom"><label>本期预留费（元）'+input(i,'defer','前期预留费','150')+'</label><span>已含在全屋水电合同内可填 0，后续购机和安装另计。</span></div></div>':''}
+ </div></article>`).join('')
+ units.forEach(([name],i)=>{
+  const b=at(i,'expand'),panel=at(i,'sheet')
+  b.onclick=()=>{panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden))}
+  at(i,'quote').onclick=()=>{quoted[i]=true;calc()}
+  at(i,'budget').onclick=()=>{quoted[i]=false;calc()}
+ })
+ calc()
+}
+function compare(id,target,price,basis,tag){
+ const diff=basis-price
+ show(id,'四台设备比旧表'+tag+(diff>0?'省':diff<0?'多付':'持平'))
+ show(target,price==null?'—':money(Math.abs(diff)))
+}
+function calc(){
+ let faulty=[],rows=[],devices=0,fees=0,deferred=0,full=0,quotedCount=0
+ $('four').setAttribute('aria-pressed',String(phase===4))
+ $('three').setAttribute('aria-pressed',String(phase===3))
+ $('back').href='空调方案.html'+(phase===3?'?phase=3':'')
+ show('caption',phase===3?'本期预算 · 三台及次卧预留':'本期预算 · 四台一起装')
+ units.forEach(([name,area,brand,power,model],i)=>{
+  const qty=+(i<phase),q=qty&&quoted[i],rowstart=faulty.length
+  const read=id=>{
+   const f=at(i,id),s=f.value.trim(),ok=/^\d{1,6}(?:\.\d{0,2})?$/.test(s)
+   f.setAttribute('aria-invalid',String(!ok))
+   if(!ok){faulty.push(f);return 0}
+   return Math.round(Number(s)*100)
+  }
+  at(i,'tag').hidden=!!qty
+  at(i,'qty').textContent=qty?'1 台':'本期 0 台'
+  at(i,'price').setAttribute('title',qty?'可修改设备单价':'此次不计入设备款，单价仅用于延期金额及四台比较')
+  at(i,'price').classList.toggle('unavailable',!qty)
+  at(i,'full').hidden=!qty
+  if(i===3)$('provision').hidden=!!qty
+  at(i,'budget').setAttribute('aria-pressed',String(!quoted[i]))
+  at(i,'quote').setAttribute('aria-pressed',String(quoted[i]))
+  at(i,'reserveRow').hidden=!!q
+  at(i,'items').hidden=!q
+  const item=read('price'),[m,rate,hole,shelf,high,other]=charges.map(([id])=>q?read(id):0)
+  if(q&&m>0&&!rate&&at(i,'rate').getAttribute('aria-invalid')!=='true'){
+   at(i,'rate').setAttribute('aria-invalid','true');faulty.push(at(i,'rate'))
+  }
+  const pipes=Math.round(m*rate/100),extra=pipes+hole+shelf+high+other,allow=q?0:read(qty?'reserve':'defer'),cost=allow+extra,amount=qty*item+cost
+  const mode=!qty?'仅预留':q?'商家报价':'安装预留',valid=faulty.length===rowstart
+  const detail=q?'加管 '+dec(m)+' 米 × '+money(rate)+' = '+money(pipes)+'，打孔 '+money(hole)+'，支架 '+money(shelf)+'，高空 '+money(high)+'，其他 '+money(other):mode
+  at(i,'eq').textContent=valid?'加管 '+money(pipes)+'，安装合计 '+money(extra)+'。已替代安装预留。':'请检查填入的安装单价与金额。'
+  at(i,'charge').textContent=money(valid?cost:null)
+  at(i,'amount').textContent=money(valid?amount:null)
+  at(i,'status').textContent=!qty?'预留明细':q?'已录报价':'安装明细'
+  at(i,'expand').setAttribute('aria-label',name+'安装明细，'+mode+'，'+at(i,'charge').textContent)
+  devices+=qty*item;fees+=cost;full+=item;deferred+=(1-qty)*item;quotedCount+=q?1:0
+  rows.push({name,area,brand,power,model,qty,item,mode,allow,m,rate,pipes,hole,shelf,high,other,cost,amount,detail})
+ })
+ const all=devices+fees,ok=!faulty.length
+ show('quantity','本期 '+phase+' 台'+(phase===3?' ＋ 次卧预留':''))
+ for (const [k,n] of Object.entries({all,sum:all,deferred,devices,installation:fees}))show(k,money(ok?n:null))
+ const feeName=quotedCount?(quotedCount===phase&&phase===4?'安装报价':'安装及预留'):'预留'
+ show('addition',ok?'设备 '+money(devices)+' ＋ '+feeName+' '+money(fees):'请检查标红的输入项')
+ compare('differenceLabel','difference',ok?full:null,1053000,'推荐价')
+ compare('lowLabel','low',ok?full:null,981000,'低位')
+ show('fineprint',ok?'四台设备共 '+money(full)+(phase===3?'。次卧延后购买，设备款仍需支付，后装费用另算。':'。节省金额按四台设备比较，不含安装。'):'请检查输入后再核对节省金额。')
+ $('warning').hidden=ok
+ if(!ok)show('warning',faulty[0].getAttribute('aria-label')+'需填写 0 至 999999.99 的数字，最多两位小数。若加管免费，请将额外计费米数填 0。')
+ $('printRows').innerHTML=ok?'<h3>本期费用拆分</h3>'+rows.map(r=>'<p>'+r.name+'　'+r.detail+'　合计 '+money(r.cost)+'</p>').join(''):''
+ return {rows,devices,fees,all,full,deferred,faulty}
+}
+function verify(){
+ const result=calc()
+ if(result.faulty.length){
+  const f=result.faulty[0],panel=f.closest('.sheet')
+  if(panel&&panel.hidden)at(Number(panel.id.split('-')[1]),'expand').click()
+  f.focus();return null
+ }
+ return result
+}
+function download(){
+ const result=verify()
+ if(!result)return
+ const {rows,devices,fees,all,full,deferred}=result
+ const lines=[
+ ['房间','面积㎡','品牌','匹数','型号','本期数量（台）','设备单价（元）','本期设备款','安装计价方式','本期预留','加管计费米数','加管每米单价','加管费用','打孔','支架','高空','其他','安装及预留','本期小计','延期设备款'],
+ ...rows.map(r=>[r.name,r.area,r.brand,r.power,r.model,r.qty,dec(r.item),dec(r.item*r.qty),r.mode,...[r.allow,r.m,r.rate,r.pipes,r.hole,r.shelf,r.high,r.other,r.cost,r.amount,(1-r.qty)*r.item].map(dec)]),
+ ['本期合计','','','','',phase,'',dec(devices),'',...[...Array(8)].map(()=>''),dec(fees),dec(all),dec(deferred)],
+ [],['四台设备总价',dec(full)],['V6 推荐设备价','10530.00'],['较推荐价节省（负为多付）',dec(1053000-full)],['V6 低位设备价','9810.00'],['较低位节省（负为多付）',dec(981000-full)],
+ ['说明','设备比较均按四台，延期不算节省。次卧仅预留时后装费用另计。'],
+ ['参考','默认价取京东2026-12-18选购页，不含额外补贴。奉化价格库存待核，华凌1.5匹美的商城显示已下架。已改价请以输入为准。'],
+ ['安装','按预算预留或按商家报价二选一，商家已包项目不重复计费。'],
+ ...Array.from(document.querySelectorAll('.links a'),a=>[a.textContent,a.href])
+ ]
+ const csv=lines.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ a.download='雾境公寓V15_空调核价_'+(tier?'创维备选_':'华凌方案_')+phase+'台.csv'
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('three').onclick=()=>{phase=3;calc()}
+$('four').onclick=()=>{phase=4;calc()}
+$('rooms').oninput=calc
+$('rooms').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()})
+$('print').onclick=()=>{if(verify())window.print()}
+$('export').onclick=download
+$('reset').onclick=()=>{
+ if(!confirm('恢复参考价格和安装预留？已录入的商家报价将清空。'))return
+ phase=initial;quoted=[false,false,false,false];selections=[null,null];switchPair(initialTier,true);build()
+}
+$('basePick').onclick=()=>switchPair(0)
+$('altPick').onclick=()=>switchPair(1)
+show('v6Base','¥'+(10530).toLocaleString('zh-CN'))
+switchPair(initialTier,true)
+build()
+</script></body></html>

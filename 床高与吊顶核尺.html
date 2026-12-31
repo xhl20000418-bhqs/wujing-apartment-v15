@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雾境公寓 · 床高与吊顶核尺</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1210px;background:#f7f5f0;color:#233830;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}h1,h2{font-family:SimSun,serif;margin:12px 0}h1{font-size:32px}h2{font-size:22px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #b4b9ac;padding-bottom:12px}button,input{font:inherit;color:inherit;background:white;border:1px solid #bbbcb2;padding:5px 10px;border-radius:4px}button{cursor:pointer}button:hover,button:focus{background:#245344;color:white}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}article{border-top:2px solid #426b59;padding:10px 0}svg{display:block;width:100%;background:#f0ebe2;margin:10px 0 18px}label{display:block;font-size:13px;color:#395245}input{width:100%;display:block;margin-top:4px;font-size:16px;min-width:0}form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}input:focus{outline:2px solid #457f69}output{display:block;margin-top:16px;padding:10px 13px;background:#e3ede5;font-size:15px;min-height:74px}output.bad{color:#973c13;background:#ffe9dc}small,p{color:#514f45}small{font-size:13px}footer{border-top:1px solid #9fae9d;margin-top:12px;padding-top:12px}section{margin-bottom:30px}article h2{display:flex;align-items:center;justify-content:space-between}article h2 small{font-family:system-ui;font-weight:400}aside{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}aside button{font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}body{padding:16px}h1{font-size:26px}}@page{size:A4;margin:14mm}@media print{body{background:white;padding:0;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}header button,aside{display:none}main{display:block}section{break-inside:avoid;page-break-inside:avoid}section+section{break-before:page}article{display:grid;grid-template-columns:54% 44%;gap:5px 2%;align-items:center;break-inside:avoid}article h2,output{grid-column:1/-1}article h2{font-size:16pt;margin:6px 0}h1{font-size:21pt}output{font-size:11pt;min-height:0}input{border:none;border-bottom:1px solid #aaa;font-size:12pt;padding:2px}small,label{font-size:9pt}svg{margin:3px 0}section{margin:0}footer{font-size:9pt}}
+</style>
+<header><strong>雾境公寓　/　奉化　　V15</strong><div><button id="reset">恢复设计值</button> <button onclick="window.print()">打印当前核尺单</button></div></header>
+<section><h1>先量承托面，再选床垫</h1><p>全页单位为毫米。输入从完成地面到床板上表面的高度。主次卧独立调整，默认按设计值试算，床头顶均为 1095。床面不含被褥和枕头。</p><main id="beds"></main><p>目标坐高可按你坐着舒服的床沿实测。下沉量是坐下前后床垫边缘的高度差，默认 0 仅用于空床比较。床垫支撑与下沉量请试坐后再核对。</p></section>
+<section><h1>梁管最低点和两处边吊</h1><p>示意剖面仅显示所在截面。模型未提供现场梁位。各处从同一完成地面量到板底与梁管最低点，后者取现场拟用路线的最低外缘。施工余量由现场人员核定，含龙骨、面板及所需空隙。</p><main id="ceil"></main><p>保持模型下吊深度，比较计划吊底与“最低点减施工余量”，取较低者。若需额外降顶，先复核管线绕行及局部处理，再谈增加的范围和费用。图中不推定梁的位置、宽度或走向。</p></section>
+<footer>依据用户提供的 2026-12-23 及 2026-12-30 社群汇总与 V15 设计尺寸。所有输入仅用于比选，刷新恢复设计值。打印可保留本次记录。<br>量尺人 ____________________　　　日期 ____________________</footer>
+<script>
+const q=id=>document.getElementById(id),n=x=>Number(x.toFixed(1)),txt=(x,y,s,c='#264639',a='start')=>'<text x="'+x+'" y="'+y+'" font-size="20" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>',box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>',ln=(x,y,u,v,c='#647b71',dash='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-dasharray="'+dash+'"/>'
+const choices=[['主卧 C','1500 × 2000'],['次卧 A','1200 × 2000'],['窗边窗帘盒','设计下吊 230.5'],['影音墙边吊','设计下吊 211']]
+function init(){
+q('beds').replaceChildren();q('ceil').replaceChildren()
+choices.forEach(([title,sub],i)=>{
+ const bed=i<2,article=document.createElement('article')
+ const fields=bed?[['承托面高度',293.5],['床垫厚度',220],['目标坐高',''],['坐下后下沉量',0]]:[['完成地面至板底',2650],['梁管最低点离地',''],['所需施工余量','']]
+ article.innerHTML='<h2>'+title+'<small>'+sub+'</small></h2><svg role="img" aria-label="'+title+'剖面" viewBox="0 0 590 268"></svg><form onsubmit="return false">'+fields.map(([name,value],j)=>'<label>'+name+'<input id="v'+i+j+'" type="number" inputmode="decimal" min="0" step="any" value="'+value+'" placeholder="'+(bed?'可选':'待实测')+'"></label>').join('')+'</form><output aria-live="polite"></output>'+(bed?'<aside>'+[200,220,260,330].map(t=>'<button data-t="'+t+'">试 '+t+' 厚</button>').join('')+'</aside>':'')
+ q(bed?'beds':'ceil').append(article)
+ const inputs=[...article.querySelectorAll('input')],svg=article.querySelector('svg'),out=article.querySelector('output')
+ function draw(){
+ const [a,b,c,d]=inputs.map(e=>e.value===''?null:+e.value)
+ const render=(s,msg,bad=false)=>{svg.innerHTML=s;out.textContent=msg;out.classList.toggle('bad',bad)}
+ if(inputs.some(e=>e.validity.badInput||+e.value<0||+e.value>10000)||!a||(bed&&(!b||d===null||d>=b||c===0))||(!bed&&(a<=231||b===0||b>a||b!==null&&c!==null&&b<=c)))return render(txt(295,134,'请核对输入尺寸','#953b18','middle'),'高度和厚度须大于零。下沉量应小于厚度，最低点不高于板底且应高于施工余量。',true)
+ if(bed){
+ const h=a+b,ex=1095-h,sit=h-d,k=191/Math.max(1095,h),y=232-h*k,base=232-a*k,top=232-1095*k
+ let s=ln(15,232,571,232)+box(62,top,21,232-top,'#815e45',5)+box(83,top+4,20,Math.min(106,228-top),'#c1a78b',8)+box(107,base+1,318,Math.max(0,231-base),'#766254',4)+box(83,base,365,Math.min(12,232-base),'#997353',2)+box(85,y,360,b*k,'#fffdf7',Math.min(11,b*k/2))
+ if(i===1&&a*k>23)for(const x of [114,269])s+=box(x,base+14,147,a*k-19,'#b29475',3)+box(x+53,base+16,34,3,'#74563e')
+ s+=ln(82,top,251,top)+txt(102,top-10,'床头顶 1095')+ln(45,top,45,y)+ln(36,top,60,top)+ln(36,y,85,y)+txt(118,Math.max(top+36, (top+y)/2+7),ex>=0?'床头露出 '+n(ex):'超出床头 '+n(-ex))
+ s+=ln(445,y,480,y)+ln(459,y,459,232)+ln(447,232,470,232)+txt(477,(y+232)/2-4,'床面')+txt(477,(y+232)/2+21,n(h),'#9d4d24')+txt(89,256,'承托面 '+n(a)+'　＋　床垫 '+n(b))
+ if(d>0)s+=ln(100,232-k*sit,449,232-k*sit,'#914616','8 5')
+ let msg='空床 '+n(h)+'，床头露出 '+n(Math.max(0,ex))+'。'+(d?'坐下约 '+n(sit)+'。':'')
+ if(c!==null){const need=c-a+d;msg+=need<=d?'承托面已达到目标坐高，请先核床架。':'按目标反推床垫约 '+n(need)+' 厚。'+(Math.abs(sit-c)<.05?'与目标相符。':'当前比目标'+(sit>c?'高':'低')+' '+n(Math.abs(sit-c))+'。')}
+ else msg+='填目标坐高可反推床垫厚度。'
+ render(s,msg,ex<0||c!==null&&c<=a)
+ }else{
+ const drop=i===2?230.5:211,plan=a-drop,ok=b!==null&&c!==null,actual=ok?Math.min(plan,b-c):plan,k=158/Math.max(315,a-actual,b===null?0:a-b),Y=v=>47+(a-v)*k,yp=Y(plan),yr=Y(actual)
+ let s=box(24,24,540,23,'#a2a59c')+box(24,47,17,207,'#cac3b7')+txt(55,19,'板底 '+n(a))+box(41,47,120,yp-47,'#ddd4c5')+box(41,yp-7,120,7,'#5a6358')+ln(161,yp,560,yp,'#426352','7 4')+txt(555,yp-10,'计划吊底 '+n(plan),'#264639','end')
+ if(b!==null)s+=ln(41,Y(b),297,Y(b),'#a95628','5 4')+box(165,Y(b)-4,9,8,'#a95628')+txt(178,Y(b)+23,'最低点 '+n(b),'#98451c')
+ if(ok&&actual<plan)s+=box(41,yr,520,4,'#9e4b23')
+ s+=txt(552,249,ok?'复核吊底 '+n(actual):'梁管净距待核',ok&&actual<plan?'#9e4b23':'#264639','end')
+ render(s,'按原下吊量，计划吊底 '+n(plan)+'。'+(ok?(actual<plan?'需再降 '+n(plan-actual)+'，局部净高约 '+n(actual)+'。请复核绕行及柜顶收口。':'所填截面余量约 '+n(b-c-plan)+'，按此尺寸无需再降。'):'请填最低点和施工余量后再判断。'),ok&&actual<plan)
+ }
+ }
+ inputs.forEach(e=>e.oninput=draw);article.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{inputs[1].value=e.dataset.t;draw()});draw()
+})
+}
+q('reset').onclick=init;init()
+</script></html>

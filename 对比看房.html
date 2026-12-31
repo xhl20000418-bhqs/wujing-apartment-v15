@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾境公寓 · 收纳开合与全屋影集</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#b67242;color:#fff}
+body{margin:0;--edge:clamp(16px,3vw,52px);--ink:#eae7df;--dim:#bcb4a6;--line:#ffffff25;background:#1b1b19;color:var(--ink);font:14px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+button,a{font:inherit;background:none;color:inherit;border:0;text-decoration:none;cursor:pointer;white-space:nowrap;padding:0;transition:color .16s ease,background-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fbcc92;outline-offset:3px}
+button:hover,a:hover{color:#f5bb85}
+header{display:flex;align-items:center;gap:24px;padding:0 var(--edge);border-bottom:1px solid var(--line)}
+header strong{letter-spacing:.05em;font:700 22px "Songti SC",SimSun,serif;margin-right:16px}
+header em{color:var(--dim);font-size:13px;font-style:normal;padding-left:9px}
+nav{display:flex;gap:clamp(15px,2.5vw,42px);margin-right:auto;align-items:center}
+nav button{padding:20px 1px 19px;border-bottom:2px solid transparent;color:var(--dim)}
+nav button[aria-pressed=true]{color:#f7c491;border-bottom-color:#e9a471}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,26vw,415px);gap:var(--edge);padding:24px var(--edge);min-height:0}
+figure{margin:0;background:#10100f;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#holder{position:relative;max-height:100%;max-width:100%;user-select:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#holder img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#reveal{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#wall{position:absolute;left:var(--split);top:0;height:100%;width:2px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22);transform:translateX(-50%);pointer-events:none}
+#wall i{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);font-style:normal;background:#fff;color:#231e1c;min-width:36px;height:36px;display:grid;place-items:center;border-radius:18px;font-weight:bold}
+#slider{margin:0;opacity:0;cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+[hidden]{display:none!important}
+#show{position:absolute;right:12px;top:12px;padding:7px 14px;font-size:12px;border-radius:20px;background:#181a16ba}
+body.large header,body.large aside,body.large footer{display:none}
+body.large main{position:fixed;inset:0;padding:0;display:block}body.large figure{height:100%}
+aside{min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:stretch;gap:16px;padding:2vh 0;scrollbar-width:thin}
+#category{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#dcac80}
+#pos{font:15px Georgia,serif;color:#bbb4a6}
+h1{font:500 clamp(28px,2.55vw,42px)/1.31 SimSun,"Songti SC",serif;letter-spacing:.03em;margin:0;text-wrap:balance}
+p{margin:0;font-size:15px;color:#d4cec4;line-height:1.95;text-wrap:pretty}
+#info{font-size:13px;line-height:1.8;color:#c5b698;border-left:1px solid #b49471;padding:0 0 0 12px}
+#settings{display:flex;background:#0f0f0e;padding:3px;border-radius:8px}
+#settings button{padding:8px 0;color:#cdc7be;flex:1;border-radius:6px}
+#settings button.active{background:#514333;color:#fff}
+#jump{background:#e8d9c3;color:#252420;text-align:center;display:block;padding:11px;border-radius:6px;font-weight:600}
+#jump:hover{background:#fff2de}
+.minis{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:#d1c5ad;font-size:13px}
+.minis a,.minis button{border-bottom:1px solid #99907855}
+footer{border-top:1px solid var(--line);padding:15px var(--edge);display:flex;gap:16px;align-items:center}
+footer>button{padding:8px;font-size:28px}
+#thumbs{display:flex;overflow:auto;gap:10px;flex:1;scrollbar-width:thin;scrollbar-color:#766b5f transparent}
+#thumbs button{font-size:12px;min-width:97px;color:#b7b2a7;padding:3px;margin-bottom:2px}
+#thumbs button[aria-current=true]{color:#fbcca1}
+#thumbs img{display:block;width:100%;height:53px;object-fit:cover;object-position:50% 56%;margin-bottom:3px;opacity:.68;border-radius:3px}
+#thumbs button[aria-current=true] img{opacity:1;outline:2px solid #daae84;outline-offset:1px}
+#model{color:#e7c097}
+.minis .booklink{display:none}
+@media(max-width:980px){header .booklink{display:none}.minis .booklink{display:block}}
+@media(max-width:840px){
+ body{display:block;height:auto}
+ header{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding-top:14px}
+ header strong{font-size:19px}header em{font-size:12px}
+ nav{grid-column:1/4;grid-row:2;width:100%;justify-content:space-between}
+ nav button{padding:6px 0 9px}
+ main{display:flex;flex-direction:column;gap:12px;padding:12px var(--edge)}
+ figure{height:48dvh;min-height:240px;max-height:610px}
+ aside{display:grid;grid-template-columns:1fr auto;gap:10px;padding:0;overflow:visible}
+ #category{grid-column:1/3}h1{grid-column:1/3;font-size:25px}
+ #copy,#info,#settings,.minis,#jump{grid-column:1/3}
+ #settings{grid-row:1}
+ p{font-size:14px;line-height:1.72}
+ footer{padding:9px 6px 14px;gap:4px}#thumbs button{min-width:78px;font-size:11px}
+ #thumbs img{height:42px}
+ body.large figure{max-height:none}
+}
+</style>
+<header><strong>雾境公寓<em>V15</em></strong><nav><button>全屋影集</button><button>收纳开合</button><button>平面布置</button><button>四区空调</button></nav><a id="model" href="打开看房.html">3D 漫游</a><a class="booklink" href="空间设计手册.pdf" target="_blank" rel="noopener">设计手册 PDF</a><a href="同规格比价.html">全屋比价</a></header>
+<main><figure id="picture"><div id="holder"><img id="base" src="01_客厅观影_写实.jpg" alt="雾境公寓实景渲染"><img id="reveal" src="01_客厅观影_写实.jpg" alt="雾境公寓对比状态"><div id="wall"><i>↔</i></div><input id="slider" type="range" min="0" max="100" aria-label="左右拖动对比收起和打开"></div><button id="show">放大</button></figure>
+<aside><div id="category"><span id="room"></span><span id="pos"></span></div>
+<h1 id="title"></h1><div id="settings"><button>收起</button><button>拖动对比</button><button>打开</button></div><p id="copy"></p><div id="info"></div>
+<a id="jump"></a><div class="minis"><button id="more"></button><a id="bill">查对应预算</a><a id="picfile" target="_blank" rel="noopener">看原图 ↗</a><a class="booklink" href="空间设计手册.pdf" target="_blank" rel="noopener">手册 PDF</a></div></aside></main>
+<footer><button id="prev" aria-label="上一张">‹</button><div id="thumbs"></div><button id="next" aria-label="下一张">›</button></footer>
+<script>
+const groups=[[{"a":"起居","title":"合帘看电影","id":24,"img":"17_合帘观影.jpg","closed":"16_双人夜场.jpg","night":true,"kind":"curtain","desc":"拉合原有的深灰布帘，阳台上的洗烘机就从视线里消失了。落地灯和柜底光分开控制，坐下时能看清脚边。","extra":"沿用手拉双轨，不添电机。拉开后可正常通往阳台。","other":33,"code":"F07"},{"a":"起居","title":"观影竖幅","id":24,"img":"18_观影竖幅.jpg","closed":null,"night":true,"kind":"portrait","desc":"深棕哑光饰面只做电视这一段，沙发侧保留柔和的落地灯。收起茶几上的小件，转角的窄格只摆几件常看的物品。","extra":"手柄与遥控器放进悬浮柜的中间抽屉。","other":33,"code":"F07"},{"a":"起居","title":"白天的客厅","img":"01_客厅观影_写实.jpg","id":24,"desc":"保留深棕哑光分缝、窄展示格和整幅灰白地毯。没有再做沙发背景板，日光从阳台进入。","other":33,"code":"G03"},{"a":"起居","title":"沙发一侧","img":"09_沙发.jpg","id":17,"desc":"两席可各自伸展脚托。观影前先把圆几移至侧面，留出到阳台的路径。","other":33,"code":"G01"},{"a":"起居","title":"观影灯光","img":"11_夜间观影.jpg","id":25,"desc":"大屏中心约1.25米。柜底和窗侧灯分别控制，主灯熄灭后仍能看清茶几和脚边。","other":33,"code":"I01","night":"night"},{"a":"餐厨","title":"餐边咖啡区","img":"05_餐厅咖啡角_写实.jpg","id":5,"desc":"把四人桌和吊灯一起移开。桌端和柜台间约58厘米，坐下用餐时厨房一侧仍有约92.5厘米。","other":32,"code":"E02"},{"a":"餐厨","title":"餐厅与玄关","img":"14_餐厅侧面.jpg","id":16,"desc":"咖啡机和常用杯留在台面。备用杯盘和锅具在移门后，两端和中间分次取用。","other":32,"code":"G05"},{"a":"餐厨","title":"从餐厅看客厅","img":"12_餐厨动线.jpg","id":26,"desc":"光线穿过客餐厅。桌面只留一只果盘和杯子，沿墙集中收纳，把过道留给走动。","other":34,"code":"F02"},{"a":"餐厨","title":"餐桌与主通道","img":"15_客餐厅.jpg","id":4,"desc":"四把轻餐椅分在两侧，进出厨房走桌子西侧。模型检查按餐椅就位、柜门收拢的状态进行。","other":32,"code":"C04"},{"a":"入户","title":"换鞋与临时置物","img":"13_入户与收纳.jpg","id":15,"desc":"钥匙随手放在小台面，客用拖鞋装进换鞋凳下方的浅抽。常穿鞋留在下部，门口不加落地架。","other":31,"code":"E01"},{"a":"家务","id":13,"title":"主卧门外的凹位","img":"合34.jpg","desc":"利用主卧和厨房之间的凹位，做一组约 1.60 米宽、55 厘米深的家政柜。左侧台面放随手要用的小物，右侧竖放长柄工具。","extra":"关上柜门，走廊上不再摆清洁架。","other":34,"code":"E03"},{"a":"餐厨","title":"厨房","img":"07_厨房.jpg","id":8,"desc":"洗切区靠窗，原地柜增加六格内分隔。抽屉全开后到冰箱一侧约75厘米，留给一个人操作。","other":35,"code":"E14"},{"a":"休息","title":"主卧套房","img":"04_主卧套房_写实.jpg","id":6,"desc":"1.5米床与浅梳妆台相对，套卫只从主卧进入。行李箱归入衣柜底部，床边不用额外收纳凳。","other":36,"code":"E04"},{"a":"休息","title":"书房与次卧","img":"06_多功能次卧_写实.jpg","id":7,"desc":"保留1.2米储物床和独立书桌。侧抽绕开衣柜，床尾仍能走动。替换寝具分开放，桌面不堆箱子。","other":37,"code":"G10"},{"a":"次卧","id":142,"title":"靠床侧上抽","img":"靠床上抽.jpg","closed":"抽前.jpg","kind":"pullout","dst":"42&bay=bed&drawer=high","other":42,"desc":"移门完全移开，再把抽屉拉出 36 厘米。抽面改为 596 毫米，打开后两侧各留约 8 毫米。","extra":"先收好床下靠柜抽。图中的自动复位只用于演示，实际操作要手动错开。","code":"E06"},{"a":"次卧","id":1431,"title":"靠桌侧下抽","img":"靠桌下抽.jpg","dst":"42&bay=desk&drawer=low","other":42,"desc":"另一扇门滑向床边，桌侧两抽可以分别拉出。与书桌重叠的一侧收小物品，常用的放在靠过道的一边。","extra":"桌椅先推入，验收时试拉四个抽屉。","code":"E06"},{"a":"主卧","id":136,"title":"主卧长衣区","img":"主卧长衣区.jpg","dst":"36&bay=long","other":36,"desc":"另一扇移门打开后，可以分开挂长衣、取放旅行包。行李区仍保留独立层板。","extra":"两扇门沿不同轨道移动，按需打开一侧。","code":"E04"},{"a":"娱乐","title":"双人电竞房","img":"03_双人电竞房_写实.jpg","id":2,"desc":"两张124×65厘米升降桌各自走线。保留窗边光线，侧柜只露少量陈设，备用键盘和外设包藏在中间。","other":38,"code":"H01"},{"a":"娱乐","title":"电竞房门与空调","id":43,"img":"开43.jpg","closed":"合43.jpg","kind":"door","desc":"把门扇降到约 209 厘米，朝东墙内开，限位 90°。桌椅归位时门可以打开。右椅后移约 51 厘米会进入门扇扫过的区域。","extra":"门顶与静态机壳有约 25.5 毫米高差。开工前核导风板摆幅、门套、开门角度和实际窗型。","other":44,"code":"C01"},{"a":"卫浴","title":"公卫","img":"02_公卫_钻石淋浴.jpg","id":9,"desc":"钻石形淋浴房给坐便区让出空间。淋浴斜门约54厘米，需现场放样复核实际通行和开启。","other":40,"code":"D03"},{"a":"卫浴","title":"主卧套卫","img":"08_套卫.jpg","id":10,"desc":"转角推拉淋浴房和木色悬空浴室柜沿用原布局。镜柜收洗漱和护肤用品，减少外露瓶罐。","other":41,"code":"D04"},{"a":"家务","title":"生活阳台","img":"10_阳台.jpg","id":11,"desc":"叠放位净高调到约1.82米，台盆和洗衣机共用上柜。模型没有新增封窗，设备安装前核实防雨和通风。","other":39,"code":"E17"}],[{"a":"收纳","title":"玄关换鞋凳","id":31,"desc":"两双拖鞋藏在换鞋凳下。抽屉拉出约27厘米，进门不用绕开散鞋。","other":15,"img":"开31.jpg","closed":"合31.jpg","code":"E01","extra":"抽屉行程约26.8厘米"},{"a":"收纳","title":"餐边柜","id":32,"desc":"四人桌离台面约58厘米。常用餐具和备用品分区存放，取用时不用挪桌。","other":5,"img":"开32.jpg","closed":"合32.jpg","code":"E02","extra":"两端净开约44厘米，中间每格约50厘米"},{"a":"收纳","title":"影音低柜","id":33,"desc":"抽屉拉出约23.5厘米，手柄和遥控器藏在柜内，柜底留暖光。","other":24,"img":"开33.jpg","closed":"合33.jpg","code":"E12","extra":"中间一抽收两只手柄和遥控器"},{"a":"收纳","title":"家政凹柜","id":34,"desc":"右侧竖放长柄工具，左下分四格。随手用的放在下层，备用品放高处。","other":13,"img":"开34.jpg","closed":"合34.jpg","code":"E03","extra":"柜体约160×55厘米，右侧工具区约59厘米宽"},{"a":"收纳","title":"厨房备餐抽屉","id":35,"desc":"用现有地柜的抽屉做分格，常用厨具就在灶边，操作台尽量留空。","other":8,"img":"开35.jpg","closed":"合35.jpg","code":"E14","extra":"抽屉可拉出约45厘米"},{"a":"收纳","title":"主卧衣柜","id":36,"desc":"移门净开约61厘米，行李箱收在底层，中间挂衣，换季衣物放在上面。","other":6,"img":"开36.jpg","closed":"合36.jpg","code":"E04","extra":"移门开口约60.6厘米"},{"a":"收纳","title":"次卧床下双抽","id":37,"desc":"两个抽屉共用床下空间，各自独立。靠衣柜一端的抽面避开柜体，打开时不占书桌。","other":7,"img":"开37.jpg","closed":"合37.jpg","code":"G10","extra":"双抽全开，书椅收好时可通过约52厘米宽的路径"},{"a":"收纳","title":"电竞收纳","id":38,"desc":"中间约70厘米宽，收备用键盘和配件包。两张桌子各自升降，线束分开走。","other":2,"img":"开38.jpg","closed":"合38.jpg","code":"E10","extra":"桌面升起后，机箱距柜底约18.8厘米"},{"a":"收纳","title":"阳台洗烘柜","id":39,"desc":"洗烘位净高约182厘米。台盆下两只提篮收洗护品，需核叠架、散热、防雨和排水。","other":11,"img":"开39.jpg","closed":"合39.jpg","code":"E17","extra":"净宽约67.5厘米，叠放前核机器、连接架及防雨"},{"a":"收纳","title":"公卫镜柜","id":40,"desc":"闭合时镜面离墙约13厘米。常用瓶罐放下层，轻件放上层，台盆两侧留空。","other":9,"img":"开40.jpg","closed":"合40.jpg","code":"D02","extra":"原有台盆宽度内设置浅镜柜"},{"a":"收纳","title":"套卫镜柜","id":41,"desc":"镜后两边各三层，洗漱和护肤品分开放。打开时注意先退开。","other":10,"img":"开41.jpg","closed":"合41.jpg","code":"D02","extra":"用两扇镜门分隔个人用品"},{"a":"收纳","title":"次卧衣柜","id":42,"desc":"抽面宽 596 毫米，移门净开约 612 毫米。先收好床下靠柜的抽屉，再取用衣柜四抽。","other":7,"img":"开42.jpg","closed":"合42.jpg","code":"E06","extra":"两侧各两抽。净开约612毫米，抽面596毫米。实柜请先收好床下靠柜抽。"}],[{"id":1,"a":"布置","title":"家具与收纳平面","img":"平面布置标注.png","desc":"参考户型各分区约80.7㎡，已含阳台。东侧入户，西侧厨卫，主卧和套卫约16.4㎡。点大图可放大查看。","other":34,"code":"E03"},{"a":"布置","id":44,"title":"双人起身和通行","kind":"chairs","img":"电竞椅后退.png","closed":"电竞椅归位.png","desc":"两椅各后退 30 厘米后，背后仍能找到一条约 60 厘米宽的路线通往门外。虚线是门扇内缘的开启轨迹。","extra":"两席中心间距约 130 厘米。右椅后退约 51 厘米会进入开门范围。按模型内现有椅子和角度估算。","other":43,"code":"H03"},{"id":0,"a":"布置","title":"全屋俯视","img":"平面俯视.jpg","desc":"俯视图剖去高处设备与部分吊柜，便于查看地面通道。点击进入三维可旋转全屋。","other":31,"code":"A01"},{"id":143,"a":"布置","title":"四区空调","img":"空调布置图.png","desc":"室内机位置与送风意向。没有假定外机平台与可开孔位置，安装须现场勘察。","code":"J01"}],[{"a":"空调","title":"客餐厅","id":27,"desc":"客餐厅采用3匹挂机，位于沙发与餐边柜之间，保留窗侧灯槽。","extra":"请安装方确认外机平台、电源、散热、排水和实际管长。","img":"AC1.jpg","code":"J01"},{"a":"空调","title":"双人电竞房","id":28,"desc":"两台电脑同时工作时热量集中。风向避开键鼠和头部，两席独立升降。","extra":"请安装方确认外机平台、电源、散热、排水和实际管长。","img":"AC2.jpg","code":"J03"},{"a":"空调","title":"主卧","id":29,"desc":"1.5匹挂机，留出上方回风和一侧检修位置。","extra":"请安装方确认外机平台、电源、散热、排水和实际管长。","img":"AC3.jpg","code":"J02"},{"a":"空调","title":"次卧","id":30,"desc":"1匹挂机，书桌上方只保留浅层板。","extra":"请安装方确认外机平台、电源、散热、排水和实际管长。","img":"AC4.jpg","code":"J04"}]],q=id=>document.getElementById(id),nav=[...document.querySelectorAll('nav button')],settings=[...q('settings').children],param=new URLSearchParams(location.search)
+let tab=0,i=0,v=0
+function fit(){
+ const pic=q('picture'),el=q('holder'),b=q('base')
+ if(!b.naturalWidth)return
+ const a=b.naturalWidth/b.naturalHeight,w=Math.min(pic.clientWidth,pic.clientHeight*a)
+ el.style.width=w+'px';el.style.height=w/a+'px'
+}
+function split(val){
+ v=+val;q('slider').value=String(v);q('holder').style.setProperty('--split',v+'%')
+ const cur=groups[tab][i],show=!!cur.closed
+ q('wall').hidden=!show||!v||v===100
+ q('reveal').hidden=!show;q('slider').hidden=!show;q('settings').hidden=!show
+ settings.forEach((b,n)=>b.classList.toggle('active',n===(v===0?2:v===100?0:1)))
+ q('picfile').href=show&&v===100?cur.closed:cur.img
+ const film=cur.kind==='curtain',hinge=cur.kind==='door',seats=cur.kind==='chairs'
+ settings[0].textContent=film?'开帘':hinge?'关门':seats?'椅子归位':'收起'
+ settings[2].textContent=film?'合帘':hinge?'开门':seats?'后退 30 cm':'打开'
+ q('slider').setAttribute('aria-label',film?'拖动比较开帘与合帘':hinge?'拖动比较电竞房门开关':seats?'拖动对比椅子归位和后退':'左右拖动对比收起和打开')
+ const state=seats?(v===100?'&door=open':'&door=open&back=30'):film?(v===100?'&curtain=open':'&curtain=close'):hinge?(v===100?'':'&door=open'):cur.kind==='portrait'?'&curtain=close':show?(v===100?'&closed=1':'&open=1'+(cur.id===37?'&both=1':'')):''
+ q('jump').href=cur.dst?'打开看房.html?view='+(cur.kind==='pullout'&&v===100?'42&bay=bed':cur.dst):cur.id===143?'空调方案.html':'打开看房.html?view='+cur.id+(cur.night?'&night=1':'')+state
+}
+function show(j,k){
+ const list=groups[j];tab=j;i=(k+list.length)%list.length;const cur=list[i]
+ nav.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===tab)))
+ q('title').textContent=cur.title;q('room').textContent=cur.a;q('pos').textContent=String(i+1).padStart(2,'0')+'  /  '+String(list.length).padStart(2,'0')
+ q('copy').textContent=cur.desc;q('info').hidden=!cur.extra;q('info').textContent=cur.extra||''
+ q('jump').textContent=cur.id===143?'看送风与机位':cur.closed?'在 3D 里操作':'进入这个 3D 视角'
+ q('bill').href='同规格比价.html?item='+cur.code
+ q('more').textContent=cur.kind==='chairs'?'看门顶净距':cur.kind==='door'?'看两人通道':j===1?'回到房间':'查看收纳'
+ q('more').hidden=cur.other==null
+ q('more').onclick=()=>go(cur.other)
+ q('base').onload=fit;q('base').src=cur.closed||cur.img;q('base').alt=cur.title+(cur.kind==='curtain'?'开帘':cur.kind==='chairs'?'座椅归位':cur.closed?'关闭':'')
+ if(cur.closed){q('reveal').src=cur.img;q('reveal').alt=cur.title+(cur.kind==='curtain'?'合帘':cur.kind==='chairs'?'座椅后退':'打开')}
+ split(0)
+ if(q('thumbs').dataset.tab!==String(j)){
+  q('thumbs').replaceChildren(...list.map((r,n)=>{const b=document.createElement('button'),x=new Image();x.src=r.img;x.alt='';b.append(x,r.title);b.onclick=()=>show(tab,n);return b}))
+  q('thumbs').dataset.tab=String(j)
+ }
+ ;[...q('thumbs').children].forEach((b,n)=>b.setAttribute('aria-current',String(i===n)))
+ const strip=q('thumbs'),active=strip.children[i]
+ strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2
+ requestAnimationFrame(fit)
+ try{history.replaceState(null,'','?view='+cur.id+(cur.night?'&night=1':'')+(cur.kind==='portrait'?'&portrait=1':''))}catch{}
+}
+function go(id){
+ let item=+id
+ if(item===24){show(0,param.has('portrait')?1:param.has('night')?0:2);if(param.get('curtain')==='open')split(100);return}
+ for(let j=0;j<groups.length;j++){const n=groups[j].findIndex(r=>r.id===item);if(n>=0)return show(j,n)}
+ show(0,0)
+}
+q('show').onclick=()=>{q('show').textContent=document.body.classList.toggle('large')?'还原':'放大';fit()}
+q('picture').ondblclick=e=>{if(e.target!==q('show'))q('show').click()}
+q('slider').oninput=e=>split(e.target.value)
+q('prev').onclick=()=>show(tab,i-1);q('next').onclick=()=>show(tab,i+1)
+nav.forEach((b,k)=>b.onclick=()=>show(k,0))
+settings.forEach((b,k)=>b.onclick=()=>split([100,50,0][k]))
+window.onresize=fit
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('large'))q('show').click();if(e.target===q('slider'))return;if(e.key==='ArrowLeft')show(tab,i-1);if(e.key==='ArrowRight')show(tab,i+1)})
+new ResizeObserver(fit).observe(q('picture'))
+if(param.has('view'))go(param.get('view'));else show(0,0)
+</script></html>

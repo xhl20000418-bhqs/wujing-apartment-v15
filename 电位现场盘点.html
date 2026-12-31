@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>电位现场盘点</title><style>body{font:15px/1.65 system-ui;background:#faf8f2;color:#21463e;max-width:1040px;margin:2em auto;padding:0 15px}h1,h2{font-family:SimSun,serif}section{border-top:1px solid #aaa;margin:16px 0;break-inside:avoid}label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px;border-bottom:1px solid #ddd}input,button,select{font:inherit;padding:5px;color:inherit;background:white;border:1px solid #aaa;border-radius:5px}input[type=number]{width:88px}header{position:sticky;top:0;background:#16473e;padding:12px;color:white;z-index:1}small{color:#726047}button{cursor:pointer}output{display:none}@media print{body{margin:0;font-size:11px}header{position:static;color:black;background:none}button,select,nav{display:none}output{display:inline}label{padding:2px}input{border:none}h2{margin:6px 0}}</style>
+<h1>奉化　/　电位现场盘点</h1>
+<p>60 个候选使用位置，交付现状均待核。A06 按 60 × 108 元，A07 暂按 60 × 19 元。原位免改仍保留面板费用。电竞两席桌边电源与六类网口归 H07 两组共 770 元，另列不重复。四台空调的普通电源已在表内。</p>
+<header id="total"></header>
+<p>仅在交付原位经专业人员确认适用且施工方同意免改点费时选择免改。未核与需改均保留原费。检测费未确定前不释放节省额。实际底盒、灯控和面板数量按合同结算。</p>
+<label>既有点另收检测费合计，明确免费填 0<input type=number min=0 id=test placeholder="待报价"></label>
+<label>每个补充点含面板单价，默认暂按 127 元<input type=number min=0 id=rate value=127></label>
+<label>其他确认增项总价，不含 H07 和 A08<input type=number min=0 id=more value=0></label>
+<nav><button onclick="window.print()">打印全部</button> <select id=filter><option>全部房间</option></select></nav>
+<main id=rooms></main>
+<section><h2>补充需求</h2><div id=extras></div><button id=add>＋ 新增一处</button></section>
+<p>本表仅盘点使用和计费需求，不作施工电路图。梁位、原管线、绕行与局部吊顶净高由专业人员现场核定，未假设穿梁开孔。A08 配电箱和 J 类空调安装另核，灯具、柜体已含部分不得重复申报。</p>
+<script>
+const groups={
+玄关与家政:'玄关灯控 鞋柜照明 过道灯控 家政柜吸尘器充电 家政台面备用',
+客厅:'主照明控制 观影分区控制 电视电源 电视网络 影音低柜设备 双电动沙发左席 双电动沙发右席 落地灯 窗侧调光 客餐厅空调J01',
+餐厅:'吊灯控制 咖啡机 电水壶 餐边柜照明 餐桌临时用电',
+厨房:'照明控制 冰箱 烟机 燃气灶按机型核 热水器按实际位置核 台面备餐左 台面备餐右 电饭煲 小厨电备用',
+主卧:'进门灯控 左床头阅读 右床头阅读 左侧充电 右侧充电 梳妆台 主卧空调J02',
+次卧:'进门灯控 床头阅读 床头充电 书桌台灯 书桌普通插座 次卧空调J04',
+双人电竞房:'普通照明控制 普通清洁插座 侧柜照明 电竞空调J03',
+公卫:'照明控制 暖风控制 镜柜灯 台盆小电器 坐便预留',
+套卫:'照明控制 暖风控制 镜柜灯 台盆小电器 坐便预留',
+阳台:'照明控制 洗衣机 烘干机 洗护柜备用'}
+const q=id=>document.getElementById(id),money=x=>x.toFixed(2)
+let n=0
+for(const [room,names]of Object.entries(groups)){
+q('filter').add(new Option(room,room))
+const sec=document.createElement('section');sec.dataset.room=room
+sec.innerHTML='<h2>'+room+'</h2>'+names.split(' ').map(v=>'<label>'+(++n)+'　'+v+'<select class=state><option>未核</option><option>需改</option><option>原位合用且免改点费</option></select><output>未核</output></label>').join('')
+q('rooms').append(sec)}
+q('filter').onchange=()=>document.querySelectorAll('#rooms section').forEach(s=>s.hidden=q('filter').selectedIndex&&s.dataset.room!==q('filter').value)
+window.onbeforeprint=()=>document.querySelectorAll('#rooms section').forEach(s=>s.hidden=false)
+window.onafterprint=()=>q('filter').onchange()
+q('add').onclick=()=>{let l=document.createElement('label');l.innerHTML='<input placeholder="房间及用途" maxlength=40><button>移除</button>';q('extras').append(l);l.querySelector('button').onclick=()=>{l.remove();calc()};calc()}
+function calc(){
+const rows=[...document.querySelectorAll('.state')];rows.forEach(s=>s.nextElementSibling.textContent=s.value)
+const f=rows.filter(s=>s.selectedIndex===2).length,m=rows.filter(s=>s.selectedIndex===1).length,k=q('extras').children.length
+const read=(id,d)=>q(id).value===''||!q(id).validity.valid?d:+q(id).value
+const t=read('test',108*f),e=k*read('rate',127)+read('more',0),v=7620-f*108+t+e
+q('total').textContent='全屋 '+n+' 点　未核 '+(n-f-m)+'　需改 '+m+'　免改 '+f+'　补充 '+k+'　毛减 ¥'+108*f+'　检测暂计 ¥'+money(t)+'　增项 ¥'+money(e)+'　普通项合计 ¥'+money(v)+'　'+(v>7620?'增加':'净省')+' ¥'+money(Math.abs(v-7620))
+try{localStorage.setItem('v131-elec',JSON.stringify([rows.map(s=>s.selectedIndex),...['test','rate','more'].map(id=>q(id).value),[...document.querySelectorAll('#extras input')].map(s=>s.value)]))}catch{}}
+try{let [r,a,b,c,d]=JSON.parse(localStorage.getItem('v131-elec'));document.querySelectorAll('.state').forEach((s,i)=>s.selectedIndex=r[i]||0);q('test').value=a;q('rate').value=b;q('more').value=c;d.forEach(x=>{q('add').click();q('extras').lastElementChild.firstElementChild.value=x})}catch{}
+document.oninput=calc;document.onchange=calc;calc()
+</script></html>

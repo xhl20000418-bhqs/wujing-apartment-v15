@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾境公寓 · 四区空调设计</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172e2a;--green:#17483f;--mint:#dfebe5;--rust:#ab5536;--line:#d8dbd2;--muted:#536962;--paper:#f6f4ef}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0}
+a{color:var(--green);text-decoration:none}button,a{touch-action:manipulation}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}button:focus-visible,a:focus-visible,g:focus-visible{outline:3px solid #db8144;outline-offset:3px}button[hidden],[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);height:78px}main,header,footer{width:min(1380px,94vw);margin:auto}
+header>div,nav,.action,.tabs,.toggle,.tools,.view-controls,.choice,.headcost,.info,.line,.cover,.met{display:flex;align-items:center}
+header>div{gap:18px}header strong{font-size:21px;font-weight:650;letter-spacing:1px}header>div span{color:#73817b;font-size:12px;border-left:1px solid var(--line);padding-left:18px;letter-spacing:2px}
+nav{gap:25px}nav a{font-size:14px;font-weight:600}nav a:hover,footer a:hover,.side a:hover,.more:hover{color:var(--rust)}
+.action{color:white;background:var(--green);padding:10px 19px;border-radius:8px;gap:16px;font-weight:550;white-space:nowrap}.action:hover{color:white;background:#246357}
+.headcost{justify-content:space-between;gap:26px;margin:26px 0 23px}
+h1{font-weight:620;font-size:clamp(25px,2.35vw,39px);line-height:1.25;letter-spacing:1px;margin:0 0 7px}p{margin:0}small,.desc,.sub{font-size:13px;color:var(--muted)}
+.choice{gap:24px}.toggle{background:#e8e8df;padding:4px;border-radius:10px}
+.toggle button{font-size:13px;white-space:nowrap;padding:8px 14px;border-radius:7px}
+.toggle [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #162d2310;font-weight:600}
+.amt{font-size:30px;font-weight:600;line-height:1.22;font-family:Arial,sans-serif;letter-spacing:-.7px;white-space:nowrap}.sum{min-width:155px}
+article{display:grid;grid-template-columns:minmax(250px,27%) minmax(0,1fr);gap:28px;align-items:stretch}
+.side{border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;position:relative;background:#efefe8;min-height:400px}
+.met{justify-content:space-between;gap:12px;font-size:14px;padding:16px 19px 0;font-weight:600}.met a{font-size:12px;font-weight:500}.side>p{font-size:12px;text-align:center;color:var(--muted);padding:4px 12px 16px}
+.drawing{position:relative;flex:1;min-height:380px}.diagram{height:100%;width:100%;position:absolute;inset:0;overflow:visible}.row{cursor:pointer}.row .paths{opacity:.46}.row .number{stroke-width:7px}.row.current,.row:hover{color:#a64c2b!important}.row.current .paths,.row:hover .paths{opacity:1}.row.current .number,.row:hover .number{stroke-width:10px}
+.row.muted .paths{display:none}.row.muted rect{stroke-dasharray:12 6;fill:#938b79}.row.muted:not(.current){color:#867c67!important}
+.view{min-width:0}.tabs{gap:6px;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border-bottom:3px solid transparent;padding:10px 4px;white-space:nowrap;flex:1;font-size:15px;color:var(--muted);font-weight:560}
+.tabs b{font:600 12px Arial;opacity:.7;margin-right:8px}.tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green)}.tabs button:hover{background:#ecece6}
+.screen{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;background:#ddd9cd;height:clamp(395px,58vh,696px);max-height:51vw}
+.screen img,.screen iframe{display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:50% 32%}
+.screen iframe{position:absolute;inset:0;background:transparent}
+.view-controls{margin-top:11px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tools{gap:6px}
+.mode-btn{font-size:13px;font-weight:550;padding:7px 13px;border-radius:7px;background:#e8e6dd}.mode-btn[aria-pressed=true]{color:white;background:var(--green)}.mode-btn:hover:not([aria-pressed=true]){background:#dce4da}
+#focus{background:#1c2b28;color:white;padding:8px 14px;font-size:13px;border-radius:8px;white-space:nowrap}#focus:hover{background:#294740;color:#fff}
+#hint{position:absolute;top:15px;left:15px;color:white;background:#163d36db;font-size:12px;border-radius:8px;padding:6px 10px;pointer-events:none}
+.info{justify-content:space-between;gap:24px;padding:16px 2px 5px;align-items:start}
+h2,h3{font-weight:600;margin:0}h2{font-size:22px;margin-bottom:4px}h3{font-size:17px}.info p{color:#475e55;font-size:14px}.info .specs{font-size:13px;flex:none;color:#48645d;text-align:right;line-height:1.8}.specs strong{font-weight:600;color:var(--green)}
+#price{font:600 20px Arial;color:#904929;display:block}.notes{margin:13px 0 0 2px; padding:1px 12px; line-height:1.64; color:#50625b; font-size:13px}
+.money{margin:39px 0 0;border-top:1px solid #c9d1cb;padding:28px 0}.line{gap:12px;justify-content:space-between;flex-wrap:wrap}
+.money h2,.site h2{font-size:24px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#e8ece5;border-radius:12px;padding:21px 0;margin:19px 0}
+.tiles>div{padding:0 20px;border-right:1px solid #c8d6ca}.tiles>div:last-child{border:0}.tiles b{display:block;font:600 27px Arial;margin:5px 0;color:var(--green)}
+.money p,.site p,.site li{font-size:14px;color:var(--muted);line-height:1.9}.more{font-size:14px;text-decoration:none;text-underline-offset:4px}
+.site{display:grid;grid-template-columns:1fr 1fr;gap:55px;padding:30px 0 40px;border-top:1px solid var(--line)}
+.site h2{font-size:20px;margin-bottom:12px}.site ol{padding:0 0 0 1.4em;margin:0}.site label{display:flex;align-items:baseline;gap:9px;font-size:13px;margin:12px 0;flex-wrap:wrap}.site input{accent-color:#205a4d;width:100%;margin:8px 0}.site output{color:var(--rust);font-weight:bold}.site .calc{color:var(--ink);background:#ebe9df;padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:9px}footer{border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:20px 0 45px;line-height:2.1}footer a{text-decoration:none;text-underline-offset:4px;margin-right:10px}
+@media(min-width:1650px){.screen{min-height:590px}}
+@media(max-width:1060px){header>div span{display:none}article{gap:18px}.headcost{gap:12px}.choice{gap:12px}.amt{font-size:26px}.info{gap:14px}.info h2{font-size:18px}.tiles>div{padding:0 13px}.tiles b{font-size:22px}.tiles small{font-size:12px}.site{gap:30px}.tabs button{font-size:14px}.tabs b{margin-right:3px}}
+@media(max-width:810px){main,header,footer{width:92vw}header{height:64px}header strong{font-size:18px}nav{gap:13px}nav a{font-size:13px}.headcost{margin:16px 0;align-items:start;flex-direction:column}.choice{width:100%;justify-content:space-between}.headcost .desc{font-size:12px}.sum{min-width:unset;text-align:right}.amt{font-size:24px}.toggle button{padding:7px 10px;font-size:12px}
+article{display:flex;flex-direction:column-reverse;gap:20px}.side{min-height:0}.drawing{height:min(72vh,525px);min-height:350px;flex:auto}.screen{height:65vw;max-height:530px;min-height:230px}.tabs{margin-bottom:11px}.tabs button{font-size:13px}.view-controls{margin-top:9px}.mode-btn{padding:6px 9px;font-size:12px}#focus{padding:7px 10px;font-size:12px}.info{padding-top:13px;gap:7px;display:block}
+.info .specs{font-size:12px;text-align:left;display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.35;margin-top:9px}#price{font-size:17px}.info .specs br{display:none}.notes{margin-top:10px}
+.tiles{grid-template-columns:1fr 1fr;row-gap:20px}.tiles>div:nth-child(2){border:none}.money{margin-top:24px;padding:20px 0}.site{grid-template-columns:1fr;gap:24px}.money h2{font-size:20px}.money p,.site p,.site li{font-size:13px}#hint{font-size:11px;top:7px;left:7px}#album{display:none}.action{padding:8px 11px;gap:5px}}
+@media(max-width:435px){.tabs b{display:none}.tabs button{padding-inline:1px}.choice{gap:5px}.choice small{font-size:11px}.amt{font-size:22px}.toggle button{padding:7px}.tiles b{font-size:20px}.tools{gap:4px}.mode-btn{padding:6px 8px}.tiles>div{padding-inline:10px}header strong{font-size:16px}nav{gap:9px}}
+@media(max-width:355px){.amt{font-size:19px}.toggle button{padding:6px}#focus{display:none}.site{gap:12px}header strong{font-size:15px}.tabs button{font-size:12px}.tiles{grid-template-columns:1fr}.tiles>div{border:none}}
+.alternative{padding:18px 20px;background:#eeebe2;border-radius:12px;margin:0 0 28px;gap:15px}.alternative h3{font-size:16px;margin-bottom:6px}.alternative p{font-size:13px;color:var(--muted);line-height:1.9}.alternative .action{font-size:14px}
+@media(max-width:480px){.alternative .action{width:100%;justify-content:space-between}}
+</style><style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
+<style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+<style id="gesso-image-outline">img:not([data-illustration]):not([data-icon]):not([aria-hidden="true"]){outline:1px solid rgba(0,0,0,0.05);outline-offset:-1px}</style>
+</head><body>
+<header><div><strong>雾境公寓</strong><span>奉化　 /　V15</span></div><nav><a id="album" href="对比看房.html">全屋图集</a><a id="main" href="打开看房.html">全屋 3D</a><a class="action quote" href="空调核价.html">核算报价 <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section class="headcost">
+<div><h1>四区空调布置</h1><p class="desc">客餐厅 3 匹　·　双人电竞房与主卧各 1.5 匹　·　次卧 1 匹可缓装</p></div>
+<div class="choice"><div class="toggle" aria-label="选择首期安装方案"><button id="four">四台装齐</button><button id="three">次卧先预留</button></div>
+<div class="sum"><small id="budgetLabel">本期含安装预留</small><div aria-live="polite" class="amt" id="total"></div></div></div></section>
+<article>
+<section class="side"><div class="met">室内机布置<a href="空调布置图.png" target="_blank" rel="noopener">打开大图 ↗</a></div><div class="drawing"><svg class="diagram" viewBox="0 0 1110 1920" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="clip"><path d="M227 57H963V257H993V1866H516V1734H134V1654H81V948H227Z"/></clipPath></defs><image href="平面俯视.jpg" width="1120" height="1920" clip-path="url(#clip)"/><g class="row room0" data-plan="0" style="color:#14675f"><g class="paths"><path d="M938.88 1194.3200000000002 L639.36 910.0799999999999" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M938.88 1194.3200000000002 L639.36 910.0799999999999" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(639.36,910.0799999999999) rotate(-136.49938271154474)" stroke-width="3" stroke="white" fill="currentColor"/><path d="M938.88 1176.3200000000002 L603.52 1178.88" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M938.88 1176.3200000000002 L603.52 1178.88" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(603.52,1178.88) rotate(179.56263613247927)" stroke-width="3" stroke="white" fill="currentColor"/><path d="M938.88 1158.3200000000002 L647.04 1448.96" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M938.88 1158.3200000000002 L647.04 1448.96" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(647.04,1448.96) rotate(135.11803810971196)" stroke-width="3" stroke="white" fill="currentColor"/></g><g transform="translate(954.24 1176.3200000000002) rotate(90)"><rect x="-68.8" y="-15.36" width="137.6" height="30.72" rx="9" stroke="#fff" stroke-width="6" fill="currentColor"/><path d="M-46.784 6.7584h93.568" stroke="#d0f9f1" stroke-width="4"/></g><circle class="number" cx="1028" cy="1176" r="43" fill="currentColor" stroke="white" stroke-width="6"/><text text-anchor="middle" x="1028" y="1193" fill="#fff" font-family="Arial" font-size="49" font-weight="600">1</text><circle cx="1028" cy="1176" r="94" fill="transparent"/></g><g class="row room1" data-plan="1" style="color:#14675f"><g class="paths"><path d="M570.24 330.88 L323.20000000000005 332.8" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M570.24 330.88 L323.20000000000005 332.8" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(323.20000000000005,332.8) rotate(179.55470497991485)" stroke-width="3" stroke="white" fill="currentColor"/></g><g transform="translate(584 330.88) rotate(90)"><rect x="-54.08" y="-13.76" width="108.16" height="27.52" rx="9" stroke="#fff" stroke-width="6" fill="currentColor"/><path d="M-36.7744 6.0544h73.5488" stroke="#d0f9f1" stroke-width="4"/></g><circle class="number" cx="644" cy="296" r="43" fill="currentColor" stroke="white" stroke-width="6"/><text text-anchor="middle" x="644" y="313" fill="#fff" font-family="Arial" font-size="49" font-weight="600">2</text><circle cx="644" cy="296" r="94" fill="transparent"/></g><g class="row room2" data-plan="2" style="color:#14675f"><g class="paths"><path d="M131.84000000000006 1552.64 L417.9200000000001 1557.76" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M131.84000000000006 1552.64 L417.9200000000001 1557.76" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(417.9200000000001,1557.76) rotate(1.0253183587749473)" stroke-width="3" stroke="white" fill="currentColor"/></g><g transform="translate(118.08000000000006 1552.64) rotate(-90)"><rect x="-54.08" y="-13.76" width="108.16" height="27.52" rx="9" stroke="#fff" stroke-width="6" fill="currentColor"/><path d="M-36.7744 6.0544h73.5488" stroke="#d0f9f1" stroke-width="4"/></g><circle class="number" cx="48" cy="1553" r="43" fill="currentColor" stroke="white" stroke-width="6"/><text text-anchor="middle" x="48" y="1570" fill="#fff" font-family="Arial" font-size="49" font-weight="600">3</text><circle cx="48" cy="1553" r="94" fill="transparent"/></g><g class="row room3" data-plan="3" style="color:#14675f"><g class="paths"><path d="M821.12 453.76000000000005 L821.12 162.56" stroke="#fff" stroke-width="18" opacity=".76"/><path d="M821.12 453.76000000000005 L821.12 162.56" stroke="currentColor" stroke-width="9"/><path d="M-17 -14L20 0 -17 14Z" transform="translate(821.12,162.56) rotate(-90)" stroke-width="3" stroke="white" fill="currentColor"/></g><g transform="translate(821.12 466.24) rotate(180)"><rect x="-45.824" y="-12.48" width="91.648" height="24.96" rx="9" stroke="#fff" stroke-width="6" fill="currentColor"/><path d="M-31.160320000000002 5.4912h62.320640000000004" stroke="#d0f9f1" stroke-width="4"/></g><circle class="number" cx="823" cy="536" r="43" fill="currentColor" stroke="white" stroke-width="6"/><text text-anchor="middle" x="823" y="553" fill="#fff" font-family="Arial" font-size="49" font-weight="600">4</text><circle cx="823" cy="536" r="94" fill="transparent"/></g><path d="M118 110L140 181 118 169 96 181Z" fill="#17483f"/><text x="118" y="94" text-anchor="middle" fill="#17483f" font-size="38" font-family="Arial" font-weight="700">N</text></svg></div><p>点编号切换空间 · 箭头为制冷送风意向</p></section>
+<section class="view"><div class="tabs" id="rooms" role="group" aria-label="选择要看的空间"></div>
+<div class="screen"><img src="AC1.jpg" id="still" alt="客餐厅壁挂机"><iframe title="房间三维模型，拖动环视" id="walk" style="visibility:hidden"></iframe><span id="hint" hidden></span></div>
+<div class="view-controls"><div class="tools">
+<button class="mode-btn" id="photo">效果图</button><button class="mode-btn" id="live">3D 环视</button><button class="mode-btn" id="wind">看风向</button><button class="mode-btn" id="other" hidden>另一侧</button></div><a id="focus" href="打开看房.html?view=27">大屏漫游 ↗</a></div>
+<div class="info"><div><h2 id="position"></h2><p id="reason"></p></div><div class="specs"><b id="price"></b><strong id="device"></strong><br><span id="size"></span></div></div>
+<div class="notes"><p id="check"></p><p id="dimensions" style="margin-top:5px"></p></div></section>
+</article>
+<section class="money"><div class="line"><h2>把降价和缓装分开看</h2><a class="more quote" href="空调核价.html">输入商家报价，重算总价 ↗</a></div>
+<div class="tiles"><div><small>旧表推荐设备款</small><b id="v6Base"></b><small>沿用 V6 第 64、65 行</small></div>
+<div><small>四台设备目标</small><b>¥8,393.50</b><small>同口径少 ¥2,136.50</small></div>
+<div><small id="nowlabel">本期设备款</small><b id="now"></b><small id="later"></small></div>
+<div><small>安装及预留暂列</small><b id="extra"></b><small>实收以勘察报价替换</small></div></div>
+<p id="split"></p>
+<p>价格取自京东 2026 年 12 月 18 日公开选购页，未另扣补贴，奉化库存与成交价未确认。1.5 匹参考款在美的商城显示下架，核价时请确认同款货源或同档替代品。若两台各贵 200 元，全配设备仍比原推荐少 1,736.50 元。</p>
+</section>
+<div class="line alternative"><div><h3>1.5 匹缺货时的备选</h3><p>主卧和电竞房都换成创维 KFR-33GW/V3AA1A-N1MA，按每台 1,399 元，四台设备降到 8,094.90 元。<br>两台共再省 298.60 元。换型前复核实际冷量、低风表现和安装费，尤其是两台电脑常跑满时。</p></div><a class="action" id="try" href="空调核价.html?tier=alt">试算备选 ↗</a></div>
+<section class="site"><div><h2>先确认外机能放下几台</h2><ol>
+<li>请物业标出规划平台、有效净空和允许的台数。若无法布置四台，先比较调整机位和北侧两房共用一台多联外机的含安装报价。</li>
+<li>让安装方逐台标出既有孔位、冷凝水接点和实测路径，核实电源、承重、检修与散热条件。未确认之前，只在图上定位内机。</li>
+<li>先问标准安装含几米管，再核对增配、特殊开孔与高处作业。已含在水电合同或套餐里的项目不要重复计费。</li></ol><p style="margin-top:14px"><a href="全屋商家询价单.pdf" target="_blank" rel="noopener" class="more">下载两页商家询价单，含机位图与空白报价栏 ↗</a></p></div>
+<div><h2>电竞房要为两台电脑留多少余量？</h2>
+<p>用两套主机和显示器同时游戏时的合计功耗看趋势。额定电源瓦数不能代表实际发热。电脑按自备处理。</p>
+<label for="watts">两席合计功耗示例　<output id="reading"></output><input id="watts" type="range" min="0" max="2000" step="50" value="900"></label>
+<div class="calc" id="thermal"></div>
+<small>以每平方米 200 W 作普通房间初筛，再按设备实际功耗近似计入额外散热。此处只看量级，可能与基础内热重复，未单列人员、朝向及新风负荷。请结合低负荷运行表现复核匹数。</small>
+</div></section>
+</main>
+<footer>资料　<a href="https://dir.jd.com/guide/jd-geo-guide-3-pi-kong-tiao-gua-ji-gao-xing-jia-bi-v1">京东 3 匹</a><a href="https://dir.jd.com/guide/jd-geo-guide-1-5-pi-da-1-pi-kong-tiao-v1">京东 1.5 匹</a><a href="https://dir.jd.com/guide/jd-geo-guide-1-pi-gua-ji-kong-tiao-v1">京东 1 匹</a><a href="https://m.midea.cn/detail/index?itemid=10000000004007311038129">华凌产品与安装服务</a><a href="https://scjgj.suzhou.gov.cn/szqts/zlcc/202111/4425e55d0be247c29874d5ca4c50aa8c.shtml">选型初筛</a><a href="https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch18/f25_ch18_si.aspx">设备散热</a><a href="https://www.nbrd.gov.cn/col/col1229576421/art/2026/art_e8d803c71d9bb2e842c209501bc820e0.html">宁波物业管理条例</a><a href="https://wiki.smzdm.com/interest/7vw9mq8/">3 匹机身尺寸</a><a href="https://dir.jd.com/guide/jd-geo-guide-hua-suan-kong-tiao-1-5-pi-v1">1.5 匹机身尺寸</a><br>户型尺寸沿用原参考图。室内机外形依据公开规格近似建模，窗景为示意。箭头不代表模拟风场，方案不用于打孔、备料或施工。</footer>
+<script>
+const U=[{"id":"Living","label":"客餐厅","area":"35.5","cap":"3 匹","price":3999,"allow":400,"model":"华凌 KFR-72GW/N8HA1Pro","size":[1075,318,240],"at":[0,2.28,8.55],"yaw":1.5707963267948966,"eye":[3.25,1.37,9.42],"aim":[0.26,1.4,8.8],"fov":64,"ends":[[2.58,1.85,6.47],[2.86,1.89,8.57],[2.52,1.83,10.68]],"wall":"餐边柜与沙发之间的东墙","tip":"左右扫风兼顾餐桌和沙发前方，避开影音墙，保留地面通道。","check":"重点核对东墙能否接到规划机位。若要长距离跨梁走管，先比较换位后的安装总价。"},{"id":"Gaming","label":"双人电竞房","area":"7.3","cap":"1.5 匹","price":1548.3,"allow":250,"model":"华凌 KFR-35GW/N8HA1Ⅲ-P","size":[845,305,215],"at":[2.905,2.285,1.945],"yaw":1.5707963267948966,"eye":[5.14,1.47,1.03],"aim":[3.02,1.51,1.48],"fov":66,"ends":[[5.05,1.93,1.96]],"wall":"东侧隔墙，靠椅背后方","tip":"让风横穿两把椅子后面的过道。两台电脑同时高负荷使用时留出冷量余量。","check":"需查两套设备的实际发热、低负荷调节和排水条件。普通办公可复核小一档。若侧墙不可用，再查南墙居中位置。"},{"id":"Master","label":"主卧","area":"12.7","cap":"1.5 匹","price":1548.3,"allow":250,"model":"华凌 KFR-35GW/N8HA1Ⅲ-P","size":[845,305,215],"at":[6.76,2.285,11.49],"yaw":-1.5707963267948966,"eye":[3.93,1.43,10.3],"aim":[6.33,1.41,11.29],"fov":61,"ends":[[4.31,2,11.53]],"wall":"床尾西墙，偏窗一侧","tip":"制冷时尽量平送，让出风越过床尾上方。避开床头和套卫门轨。","check":"按主卧关门使用估算。注意窗边柜门、镜柜和回风检修区。普通楼层、隔热好时可复核大 1 匹。"},{"id":"Single","label":"次卧","area":"8.0","cap":"1 匹","price":1297.9,"allow":200,"model":"康佳 KFR-25GW/N5B10","size":[716,272,195],"at":[1.16,2.305,3.1],"yaw":3.141592653589793,"eye":[2.58,1.36,0.43],"aim":[1.24,1.36,2.94],"fov":58,"ends":[[1.16,1.98,0.63]],"wall":"书桌上方的南墙","tip":"向北高位送风，错开床头。偶住时可先留安装位置，常住则一次装齐。","check":"先确认衣柜与机身间距、排水和电源。暂缓购买时保留室外机容量及室内检修空间，不提前定孔位。"}],q=new URLSearchParams(location.search),el=id=>document.getElementById(id),money=x=>'¥'+x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+let revision=0;let id=Number(q.get('room')),phase=q.get('phase')==='3'?3:4,mode='photo',ready=false,timeout
+if(!Number.isInteger(id)||id<0||id>3)id=0
+const walk=el('walk'), img=el('still')
+const show=(a,v)=>a.hidden=!v,pressed=(a,v)=>a.setAttribute('aria-pressed',String(v))
+function room(i){id=i;if(mode==='other')mode='photo';draw(true)}
+U.forEach((u,i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+u.label;b.onclick=()=>room(i);el('rooms').appendChild(b)
+ const r=document.querySelector('[data-plan="'+i+'"]');r.setAttribute('role','button');r.setAttribute('aria-label',u.label);r.setAttribute('tabindex','0')
+ r.onclick=()=>room(i);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();room(i)}}
+})
+function note(msg){el('hint').textContent=msg;show(el('hint'),!!msg)}
+function setScene(reset){
+ const live=mode==='live'||mode==='wind'
+ revision++
+ walk.style.visibility='hidden';walk.style.pointerEvents='none';show(img,true)
+ if(!live){note('');return}
+ if(!walk.hasAttribute('src')){
+  walk.src='打开看房.html?render=1&view='+(id+27)+'&phase='+phase+'&wind='+(mode==='wind'?1:0)
+  timeout=setTimeout(()=>{if(!ready&&['live','wind'].includes(mode))note('模型仍在载入，可用大屏漫游打开')},18000)
+ }
+ if(!ready){note('正在载入三维空间…');return}
+ walk.contentWindow.postMessage({mode:'ac-control',id,phase,wind:mode==='wind',reset,revision},'*')
+ note(mode==='wind'?'示意风向 · 拖动可转身':'拖动环视 · 滚轮变焦')
+}
+window.onmessage=e=>{
+ if(e.source!==walk.contentWindow)return
+ if(e.data?.mode==='air-ready'){ready=true;clearTimeout(timeout);setScene(true)}
+ if(e.data?.mode==='air-shown'&&revision===e.data.revision&&['live','wind'].includes(mode)){
+   walk.style.visibility='visible';walk.style.pointerEvents='auto';show(img,false)
+ }
+}
+function draw(reset){
+ const a=U[id],wait=id===3&&phase===3
+ if(wait&&mode==='wind')mode='live'
+ const list=U.slice(0,phase),cost=list.reduce((s,u)=>s+u.price,0),allow=list.reduce((s,u)=>s+u.allow,0)+(phase===3?150:0)
+ pressed(el('four'),phase===4);pressed(el('three'),phase===3)
+ el('total').textContent=money(cost+allow);el('now').textContent=money(cost);el('extra').textContent=money(allow)
+ el('later').textContent=phase===3?'次卧另延后 ¥1,297.90':'四台均计入本期'
+ el('split').textContent=phase===3?'首期留 400 + 250 + 250 元安装费，再给次卧留 150 元前期准备费。比一次装齐少支出 1,347.90 元。后期补装还会产生安装费，分批也可能多付上门费。':'客餐厅暂留 400 元，电竞房和主卧各 250 元，次卧 200 元。合计 1,100 元为预算占位，未向商家询价。'
+ ;[...el('rooms').children].forEach((b,i)=>{pressed(b,i===id);const r=document.querySelector('[data-plan="'+i+'"]');pressed(r,i===id);r.classList.toggle('current',i===id);r.classList.toggle('muted',phase===3&&i===3)})
+ el('position').textContent=(wait?'次卧预留':a.cap)+'　'+a.wall
+ el('device').textContent=wait?'暂留准备费 · 不计设备':a.model
+ el('size').textContent=a.size.join(' × ')+' mm · 宽高深'
+ el('price').textContent=money(wait?150:a.price)
+ el('reason').textContent=wait?'留出净墙，确认电源、排水与机位，入住后按使用频率决定购买。':a.tip
+ el('check').textContent=a.check
+ const base=a.at[1]-a.size[1]/2000,over=2.65-base-a.size[1]/1000
+ el('dimensions').textContent='按模型层高 2.65 m 估算，机底距地约 '+base.toFixed(2)+' m，机顶余量约 '+Math.round(over*100)+' cm。实际按选定机型复尺。'
+ show(el('wind'),!wait);show(el('other'),id===0)
+ for(let n of ['photo','live','wind','other'])pressed(el(n),mode===n)
+ img.src='AC'+(mode==='other'?5:id+1)+(wait?'_wait':'')+'.jpg';img.alt=a.label+(wait?'空调预留':'挂机示意')
+ el('main').href='打开看房.html?view=24&phase='+phase
+ el('focus').href='打开看房.html?view='+(27+id)+'&phase='+phase+'&wind='+(mode==='wind'?1:0)
+ document.querySelectorAll('.quote').forEach(l=>l.href='空调核价.html?phase='+phase)
+ el('try').href='空调核价.html?tier=alt&phase='+phase
+ setScene(reset)
+}
+for(const k of ['live','photo','wind','other'])el(k).onclick=()=>{mode=k;draw(true)}
+el('three').onclick=()=>{phase=3;room(3)};el('four').onclick=()=>{phase=4;draw(true)}
+el('watts').oninput=()=>{let v=+el('watts').value;el('reading').textContent=v+' W';el('thermal').textContent='粗估制冷负荷　7.3 ㎡ × 200 W/㎡ ＋ '+v+' W ≈ '+(1460+v).toLocaleString('zh-CN')+' W'}
+el('v6Base').textContent='¥'+(10530).toLocaleString('zh-CN');el('watts').oninput();draw(true)
+</script></body></html>

@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>奉化毛坯房 · 分项报价回单</title>
+<style>*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#1a504d;color:#fff}
+:root{--ink:#172d2f;--pine:#1a504d;--line:#cfd9d6;--paper:#f4f6f5;--bronze:#945334;--tone:#526360;--tint:#e1eee9;--white:white}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1250px,93vw);margin:auto}
+header{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:19px 0}
+header strong{font:700 20px "Songti SC",SimSun,serif;letter-spacing:.04em;margin-right:auto}
+header span,small,summary small{font-size:13px;color:var(--tone);font-weight:400}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--bronze)}
+header a,nav a{text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;background:white;border:1px solid #acbdb9;border-radius:5px;padding:8px 12px}
+button,label:has(input[type=checkbox]){cursor:pointer}
+button{font-weight:550;white-space:nowrap}
+button:hover{background:var(--tint)}
+button.hot,button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+button.hot:hover{background:#123b3a}
+button:disabled{opacity:.5;cursor:default}
+input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf915c;outline-offset:3px}
+input[type=checkbox]{accent-color:var(--pine);width:18px;height:18px;vertical-align:-3px;margin:0 9px 0 0}
+input[type=number]{width:123px;text-align:right}
+input:invalid{border-color:#b43830;background:#feece6}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35}h1{font-size:clamp(24px,2.35vw,36px);letter-spacing:.02em}h2{font-size:22px;margin-bottom:9px}h3{font-size:17px}
+p+p,p+details{margin-top:10px}
+nav{display:flex;align-items:stretch;gap:26px;overflow:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav button{font-size:16px;background:none;border:none;border-radius:0;padding:15px 0;border-bottom:3px solid transparent;color:var(--tone)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--pine)}
+nav button:hover{color:var(--bronze);background:none}
+section{padding:25px 0 14px}
+footer{border-top:1px solid var(--line);font-size:13px;padding:20px 0 34px;color:var(--tone);margin-top:18px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row>:first-child.push{margin-right:auto}
+.band{background:var(--white);border-top:1px solid var(--line);padding:20px 22px;margin:14px 0}
+.sub{color:var(--tone);font-size:14px}
+.num{font-family:'Segoe UI',Arial,sans-serif;text-align:right}
+.focus{color:var(--pine);font-weight:700}.warning{color:#944621}
+.rack{max-width:100%;overflow:auto;margin:14px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e4ebe9;white-space:nowrap;color:#2b4b4a;font-size:13px}
+tbody tr:hover{background:#f8faf9}
+td.num{white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+details p{padding:7px 0}
+summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+.notice{border-block:1px solid #e5d2bf;padding:10px 14px;background:#fcf4eb;color:#63412f;margin:10px 0;font-size:14px;border-radius:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font-size:14px}
+.last{margin-left:auto}
+@media(max-width:740px){
+ body{font-size:14px}header{gap:8px 15px;padding:12px 0}header strong{width:100%;font-size:18px}header a{font-size:13px}
+ .band{padding:14px}nav{gap:18px}nav button{font-size:14px;padding:12px 0}section{padding-top:18px}
+ td,th{padding:9px 10px}h2{font-size:19px}.sub,small{font-size:13px}.last{margin-left:0}
+ button,input,select{padding:7px 9px}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body,main,header,footer{background:white;width:auto;font-size:10pt}
+ .noprint,nav,button,header a{display:none!important}
+ .rack{overflow:visible}td,th{font-size:9pt;padding:5px}tr,.band,details{break-inside:avoid}
+ table{width:100%}*{print-color-adjust:exact}
+}
+
+main{max-width:1080px}main header{width:auto}header span{font-weight:400;margin-left:14px}
+#company{width:260px}#note{width:100%;margin-top:9px;font-size:14px}
+#amount{font-weight:bold}
+article{background:#fff;display:grid;grid-template-columns:1fr minmax(300px,32%);gap:20px;border-bottom:1px solid var(--line);padding:17px;align-items:center}
+article h3{margin-bottom:5px;font-size:16px}article p{font-size:14px;color:var(--tone)}h3 span{font-weight:500;float:right}
+.fields{display:grid;grid-template-columns:1.2fr 1fr;gap:6px;font-size:14px}.fields input{width:100%}
+.fields [data-col=remark]{grid-column:1/-1}
+#toolbar{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0;border-bottom:2px solid var(--line)}#notice{color:#774323;font-size:14px;margin-top:6px}
+@media(max-width:720px){article{grid-template-columns:100%;gap:9px}#toolbar{position:static}#company{width:100%}h3 span{display:block;float:none}}
+@media print{article{break-inside:avoid;grid-template-columns:1fr 34%;padding:8px 0;gap:12px}article h3,article p,article input{font-size:9pt}article input{padding:3px}#toolbar{position:static}input::placeholder{font-size:9pt}}
+</style>
+<main>
+<header><strong>宁波奉化住宅<span>毛坯交付　约 80.7 ㎡，含阳台</span></strong><b>V15</b></header>
+<h1>分项报价回单</h1>
+<p class=sub>按现有门窗、主要隔墙可用询价。现场核准实际数量及门洞。不削减双人电竞、主卧套卫、四台空调、双卫独立淋浴及收纳配置。电脑和外设自备。</p>
+<div class="band">
+<div class=row><label>报价单位　<input id=company maxlength=70 placeholder="单位或门店名称"></label><span class=sub>币种为人民币，每行填含税送货、安装、调试及收口总额。</span></div>
+<textarea id=note rows=2 maxlength=1200 placeholder="报价日期、有效期、上门测量、运费、最低消费、联购条件和其他说明"></textarea>
+<p class=sub>未承接项目留空。已包含的项目填 0，在「已含于」填收费行编号。独立赠品填 0 并注明原因。规格或数量有变化请在对应行写明。筛选不影响整份导出。仅打印当前可见项目。</p>
+</div>
+<div id=toolbar><div class=row><span id=amount class=push></span><div class=btns><button class=hot id=send>导出业主回单</button><button id=sheet>导出 CSV</button><button id=paper>打印本页</button><button id=clear>清空</button><button id=undo hidden>撤销清空</button></div></div><p id=notice role=status class=noprint></p></div>
+<div class="row noprint" style="margin:16px 0"><select id=filter aria-label=类别></select><input id=query aria-label=搜索 placeholder="名称、房间、编号"><label><input type=checkbox id=missing>只显示未填项</label><small id=qty></small></div>
+<div id=tasks></div><p class=band id=no hidden>当前没有匹配项目。试试清除关键词或切换分类。</p>
+</main><script>
+'use strict'
+const data={"rows":[{"id":"A01","name":"入户及公共区域保护","q":1,"u":"项","spec":"电梯、通道、门窗和完工面，议定损坏责任。","room":"全屋"},{"id":"A02","name":"袋装下楼及场内搬运","q":1,"u":"项","spec":"含散料搬运到户，垃圾到小区指定点，与主材送货分开。","room":"全屋"},{"id":"A03","name":"物业外运及处置暂估","q":1,"u":"项","spec":"凭物业或清运方票据结算，场内外合包时本行填零。","room":"全屋"},{"id":"A04","name":"局部砌补与洞口修复","q":1,"u":"项","spec":"假设主要内隔墙已砌，含厨卫包管、局部修复及检修口。","room":"全屋"},{"id":"A05","name":"封走廊旧洞与套卫新开口","q":1,"u":"项","spec":"按需封走廊旧洞并做主卧侧套卫门洞，仅限现场确认可实施并获许可后，含加固、收边及修补。交付已有套内门则单独扣回。","room":"主卧套房"},{"id":"A06","name":"普通强弱电改造","q":60,"u":"点","spec":"含线管、线材、底盒、开槽恢复及测试。含四区空调电源点，电竞独立增量归 H。","room":"全屋"},{"id":"A07","name":"开关插座面板","q":60,"u":"位","spec":"同系列基础面板及安装，按最终点表。电竞桌专用增量归 H。","room":"全屋"},{"id":"A08","name":"配电箱回路复核与调整","q":1,"u":"项","spec":"含保护器件局调暂估，先核原箱容量。成套更换另报，与点位费拆开。","room":"全屋"},{"id":"A09","name":"厨卫及阳台给排水","q":12,"u":"组","spec":"含到墙管件、试压及通水，末端接驳随洁具，原立管不动，含洗烘排水接口。","room":"全屋"},{"id":"A10","name":"湿区防水与试验","q":39,"u":"㎡","spec":"地面17.2㎡加墙面上翻等约21.8㎡，含两淋浴区。复核基层、节点与试验记录。","room":"全屋"},{"id":"A11","name":"工种协调与交付收尾","q":1,"u":"项","spec":"工长统筹、零星补缝和交接，分包价已含的管理费逐项扣回。","room":"全屋"},{"id":"A12","name":"开荒保洁","q":1,"u":"项","spec":"一次到位含柜内，残胶、保护膜、玻璃和地面。","room":"全屋"},{"id":"B01","name":"湿区地砖材料","q":18.6,"u":"㎡","spec":"湿区净17.2㎡，按分区排版暂询18.6㎡，分列整箱片数、规格及退补办法，实际按排版。","room":"厨卫阳台"},{"id":"B02","name":"卫浴墙砖及厨房防溅面","q":35.64,"u":"㎡","spec":"卫浴及厨房防溅面净32.95㎡，按450×900试询88片。现场确认贴砖起止高度、转角和可退整砖。","room":"厨卫阳台"},{"id":"B03","name":"湿区正铺含辅材","q":50.15,"u":"㎡","spec":"按净面积，含黏结材料、开孔、阳角处理及找坡。厨柜遮挡墙做合适基层保护。","room":"厨卫阳台"},{"id":"B04","name":"900×900柔光砖","q":48,"u":"片","spec":"按参考图35.5㎡，同批无方向900×900柔光砖暂询48片。锁纹、不同朝向或整箱起订须重排，写明退补规则。","room":"客餐厅"},{"id":"B05","name":"公共区正铺含辅材","q":35.5,"u":"㎡","spec":"普通平铺，含运输辅材、切边及基础收口，核平整和空鼓。","room":"客餐厅"},{"id":"B06","name":"瓷砖填缝及美缝","q":85.65,"u":"㎡","spec":"净铺50.15＋35.5㎡。同色系，淋浴区用适合湿区的材料。","room":"全屋"},{"id":"B07","name":"地面找平","q":28,"u":"㎡","spec":"三室净铺面积，先测高差和含水条件，超厚另核。","room":"卧室及电竞"},{"id":"B08","name":"烟灰木纹地板","q":29.7,"u":"㎡","spec":"约6%损耗，强化复合直铺。同纹理、耐磨及环保指标。","room":"卧室及电竞"},{"id":"B09","name":"地板安装与踢脚收口","q":28,"u":"㎡","spec":"含配套防潮层、室内踢脚和门口压条。包铺时本行扣掉。","room":"卧室及电竞"},{"id":"B10","name":"地砖区踢脚线","q":17,"u":"m","spec":"同色简线，按扣除通柜和门洞后的实长。","room":"客餐厅"},{"id":"B11","name":"墙顶基层及哑光乳胶漆","q":230,"u":"㎡","spec":"墙面扣洞口和瓷砖，加干区顶面。含批刮、底面漆、电竞深色及局部调色。","room":"全屋"},{"id":"B12","name":"局部边吊和窗帘盒","q":1,"u":"项","spec":"保留3.4m窗侧灯槽、约2.64m电视侧边吊及窗帘基座，平顶其余不做满吊。","room":"客餐厅"},{"id":"B13","name":"厨房与双卫铝扣板顶","q":12.2,"u":"㎡","spec":"含龙骨、收边、检修口和设备开孔，阳台沿用原顶面处理。","room":"厨卫阳台"},{"id":"B14","name":"门槛、窗台及零星收边","q":1,"u":"项","spec":"复核过门石、止水收边和窗台。门套或铺贴已含的长度扣回。","room":"全屋"},{"id":"C01","name":"两卧及电竞实芯复合门","q":3,"u":"樘","spec":"含门套、锁、合页、静音条及安装。两卧洞高约2.22m，电竞门扇高约209cm，核上框补齐和空调净距。","room":"卧室及电竞"},{"id":"C02","name":"公卫防潮移门","q":1,"u":"樘","spec":"胡桃色实色防潮面板、轨道、止挡、缓冲及门套安装全包。","room":"公卫"},{"id":"C03","name":"套卫防潮吊轨移门","q":1,"u":"樘","spec":"从主卧进入，胡桃色面板，含上部固定、门套、缓冲、导向、密封及安装。","room":"主卧套房"},{"id":"C04","name":"厨房窄框玻璃移门","q":1,"u":"樘","spec":"扇宽约108cm，模型净开约76cm。含安全玻璃、轨道、缓冲及收口，复核燃气条件。","room":"厨房"},{"id":"D01","name":"紧凑型虹吸坐便器","q":2,"u":"套","spec":"非智能，含角阀、连接件、密封、安装。复测坑距及门扇干涉。","room":"双卫"},{"id":"D02","name":"木色悬空浴室柜、镜柜及龙头","q":2,"u":"套","spec":"约79cm，白盆、木色抽屉、背光双门三层浅镜柜、柜底灯。含末端接驳，灯不再计入F。","room":"双卫"},{"id":"D03","name":"钻石形定制淋浴房","q":1,"u":"套","spec":"约80×80cm斜开，模型门扇约54cm。先放样核净宽，含安全玻璃、五金、挡水与安装。","room":"公卫"},{"id":"D04","name":"套卫转角推拉淋浴房","q":1,"u":"套","spec":"约87×86cm转角，含安全玻璃、防脱件、挡水及安装。与公卫同厂量尺。","room":"主卧套房"},{"id":"D05","name":"手持及顶喷花洒","q":2,"u":"套","spec":"同款明装，含混水阀、安装与试水。两间都配。","room":"双卫"},{"id":"D06","name":"湿区地漏与卫浴挂件","q":1,"u":"批","spec":"双卫和阳台地漏、淋浴置物架、毛巾杆、纸巾架，洗烘排水接口归A09。","room":"双卫"},{"id":"D07","name":"暖风排气照明一体机","q":2,"u":"台","spec":"两间都能淋浴，含止逆、排风连接和安装，照明不再单计。","room":"双卫"},{"id":"D08","name":"单槽、龙头及下水","q":1,"u":"组","spec":"约65cm槽，带沥水、密封和安装，台面加工开孔归 E。","room":"厨房"},{"id":"E01","name":"玄关换鞋一体柜","q":1,"u":"组","spec":"约1.50×2.64m，投影3.96㎡，含换鞋座下抽、33×105cm镜、挂钩、底部鞋位。","room":"餐厅玄关"},{"id":"E02","name":"餐边咖啡柜","q":1,"u":"组","spec":"长2.10m，中空后上下柜约4.12㎡，含深灰台面、约1.45㎡背板及下柜四扇双轨扣手移门。","room":"餐厅玄关"},{"id":"E03","name":"家政柜及充电仓","q":1,"u":"组","spec":"1.60×0.55m，扣中空约3.53㎡。含同色门、长杆区、四分格、小台面及充电位，标明插座归属。","room":"家政区"},{"id":"E04","name":"主卧移门衣柜","q":1,"u":"组","spec":"约3.35㎡投影，含两轨移门、缓冲、挂衣杆及顶封，三段分放挂衣、行李和换季箱。","room":"主卧套房"},{"id":"E05","name":"窗侧布草高柜","q":1,"u":"组","spec":"约1.60㎡，含两抽、开格和搁板，保留取物通道。","room":"主卧套房"},{"id":"E06","name":"次卧双轨衣柜与四抽","q":1,"u":"组","spec":"衣柜约3.40㎡，双轨缓冲移门，两侧各两抽。模型净开612mm、抽面596mm、行程360mm，须按实际五金留量放样，四抽逐一试拉。床下抽归G10。","room":"次卧"},{"id":"E07","name":"薄梳妆台、两抽及镜","q":1,"u":"组","spec":"132×31cm，含拱镜、两抽和隐藏固定，床尾通行目标约70cm，坐凳另列。","room":"主卧套房"},{"id":"E08","name":"主卧悬空床头柜","q":2,"u":"只","spec":"双侧各一抽和书格，含固定，床头改软靠床，墙面不另做硬包。","room":"主卧套房"},{"id":"E09","name":"次卧壁挂书桌与层板","q":1,"u":"组","spec":"约111×50cm，书桌上只留层板和任务灯位，核空调检修空间。","room":"次卧"},{"id":"E10","name":"电竞展示吊柜与层板","q":1,"u":"组","spec":"柜体约1.22㎡及1.20m层板，含双移门、中间约70cm配件格和灯槽。桌椅及挂板归H。","room":"双人电竞"},{"id":"E11","name":"深棕哑光影音墙","q":1,"u":"组","spec":"宽1.98m，高约2.43m，约4.81㎡。五片竖缝、深底背衬、承重加固。按边吊完成面复尺。","room":"客餐厅"},{"id":"E12","name":"悬浮影音低柜","q":1,"u":"组","spec":"长1.98m、深约34cm，五分格含中间分隔抽、藏线及承重固定。柜底暖光归F。","room":"客餐厅"},{"id":"E13","name":"影音侧窄展示格","q":1,"u":"组","spec":"高约2.41m、投影约0.82㎡。同色层板、封边、预留灯槽，顶格避开边吊。","room":"客餐厅"},{"id":"E14","name":"L形地柜、三抽及石英石台面","q":1,"u":"组","spec":"净长3.968m，转角仅计一次。含石英石台面、三抽、备餐六格、挡水和开孔收边。按实际灶具嵌入深度及开孔位置核侧板。","room":"厨房"},{"id":"E15","name":"吊柜及烟机包柜","q":1,"u":"组","spec":"1.971m普通吊柜高约1.023m，0.732m烟机顶柜高约0.601m。分段列价，均含全部五金、门板、安装与收边。","room":"厨房"},{"id":"E16","name":"食品高柜及冰箱顶柜","q":1,"u":"组","spec":"1.58＋0.47㎡，冰箱本体不计投影。核净高、门铰及散热。","room":"厨房"},{"id":"E17","name":"洗烘柜、盆、台面及龙头","q":1,"u":"组","spec":"上柜约1.06㎡、盆柜0.674m、三侧板及搁板，含龙头、末端接驳和防潮封边。机位净高约1820mm。","room":"阳台"},{"id":"F01","name":"基础灯具及安装","q":1,"u":"批","spec":"卧室、电竞、厨、阳台、过道及客厅照明，含约10.88m黑色明装细轨及六灯头，双卫归D。","room":"全屋"},{"id":"F02","name":"餐桌三头玻璃吊灯","q":1,"u":"组","spec":"黑色细线，玻璃灯罩，桌面中心定位，含安装。","room":"餐厅玄关"},{"id":"F03","name":"弧形落地灯","q":1,"u":"盏","spec":"保留亚麻暖光和沙发侧阅读位。","room":"客餐厅"},{"id":"F04","name":"床头阅读灯和桌灯","q":1,"u":"批","spec":"主卧双侧阅读灯、梳妆台灯、次卧床头及书桌工作灯。","room":"两卧"},{"id":"F05","name":"柜内与层板暖光","q":22.15,"u":"m","spec":"约22.15m暂按原额度，含型材、电源与安装。双卫灯归D，柜厂已含时扣回。","room":"全屋"},{"id":"F06","name":"窗侧灯槽光源及分路调光","q":1,"u":"套","spec":"约3.4m灯带含驱动及客厅分路控制，观影时只留低位光和侧光。","room":"客餐厅"},{"id":"F07","name":"客厅深色帘与白纱","q":1,"u":"窗","spec":"深灰手拉布帘配白纱，含双轨、褶量与安装，轨道与边吊、窄展示格现场核位。","room":"客餐厅"},{"id":"F08","name":"两卧布帘和纱","q":2,"u":"窗","spec":"主次卧同料双层，遮光与窗纱，含轨道、挂件、安装。","room":"两卧"},{"id":"F09","name":"电竞房遮光帘与纱","q":1,"u":"窗","spec":"含安装，留两席升降和屏臂活动空间，避免反光。","room":"双人电竞"},{"id":"G01","name":"炭灰双电动沙发","q":1,"u":"组","spec":"总宽约224cm，炭灰低靠背，双电动脚托独立控制。核座深、靠墙距、试坐、面料和运装。不得以215cm款直接替代。","room":"客餐厅"},{"id":"G02","name":"窄身可移圆几","q":1,"u":"个","spec":"深色圆面、轻底座，脚托伸展时能移到侧边。","room":"客餐厅"},{"id":"G03","name":"大地毯","q":1,"u":"张","spec":"200×240cm灰白素色短绒，按羊毛混纺询价。保留尺度，非纯羊毛。","room":"客餐厅"},{"id":"G04","name":"靠垫、织毯及带盖盒","q":1,"u":"组","spec":"保留炭灰与姜黄色靠垫、织毯及两只带盖盒。影音展示格底部不放装饰壁炉。","room":"客餐厅"},{"id":"G05","name":"四人餐桌","q":1,"u":"张","spec":"140×76cm浅色哑光台面、细黑脚，独立摆放。距餐边台面约58cm，含上门安装。","room":"餐厅玄关"},{"id":"G06","name":"细黑框餐椅","q":4,"u":"把","spec":"黑色轻框，四椅成套，复核座高、桌下净空及进出动线。","room":"餐厅玄关"},{"id":"G07","name":"主卧软靠床架","q":1,"u":"张","spec":"适配150×200cm床垫，含排骨架或整板及送装。不另计墙面硬包。","room":"主卧套房"},{"id":"G08","name":"主卧床垫","q":1,"u":"张","spec":"150×200cm，独立袋装弹簧，按试睡及高度选型。","room":"主卧套房"},{"id":"G09","name":"梳妆坐凳","q":1,"u":"把","spec":"可推入31cm浅台下，核座面和脚架。","room":"主卧套房"},{"id":"G10","name":"次卧双抽储物床","q":1,"u":"张","spec":"120×200cm，木色床框、靠垫和两只72cm宽侧抽屉。各拉36cm，按图核开口及滑轨位置。","room":"次卧"},{"id":"G11","name":"次卧床垫","q":1,"u":"张","spec":"120×200cm，按框架高度及软硬偏好复核。","room":"次卧"},{"id":"G12","name":"次卧浅色书椅","q":1,"u":"把","spec":"窄背软包，能完全推入书桌下。","room":"次卧"},{"id":"G13","name":"两卧床品及床边毯","q":2,"u":"套","spec":"含日常被芯、枕头、四件套和床边毯，不计备用换洗套。","room":"两卧"},{"id":"G14","name":"挂画、绿植与小件陈设","q":1,"u":"批","spec":"小画、绿植、脚垫、托盘、花器及日用收纳盒。模型中的私人物品和数码摆件不采购。","room":"全屋"},{"id":"H01","name":"两席独立电动桌架","q":2,"u":"套","spec":"两套黑色独立双电机桌架，各配1240×650mm宽深桌板。核最低桌高、30cm升降行程、稳定性、额定载荷、控制器和保修，两架分别承载。","room":"双人电竞"},{"id":"H02","name":"定尺桌板与安装","q":2,"u":"块","spec":"每张124×65cm，中缝6cm，留屏臂夹位及穿线孔。现场核北窗内开与桌面升降。","room":"双人电竞"},{"id":"H03","name":"浅色人体工学椅","q":2,"u":"把","spec":"两把浅色工学椅，头枕扶手可调，核椅轮外廓及后退30cm后的通行。须试坐。","room":"双人电竞"},{"id":"H04","name":"理线篮和桌下收线","q":2,"u":"组","spec":"每席约70×16cm线篮，插排及软线管理，留升降余量。","room":"双人电竞"},{"id":"H05","name":"洞洞板与配件","q":2,"u":"面","spec":"每侧约56×56cm，含简洁耳机挂件和手柄架。展柜和层板见E10。","room":"双人电竞"},{"id":"H06","name":"桌后与耳机位氛围光","q":1,"u":"套","spec":"约5.84m含调光及适配器，与展柜层板灯分开。墙面用深色漆。","room":"双人电竞"},{"id":"H07","name":"两席专用网口和电源增量","q":2,"u":"组","spec":"每席六类线、测试与桌边插座增量。已从普通点位中分开，核线路负荷。","room":"双人电竞"},{"id":"H08","name":"显示器悬臂","q":2,"u":"只","spec":"只含支臂和安装。电脑、屏幕、键鼠耳机等自有，已有支臂时本行填零。","room":"双人电竞"},{"id":"I01","name":"85英寸 Mini LED 电视","q":1,"u":"台","spec":"小米 L85MB-S 价位。保留85英寸比例，Mini LED 与 OLED 黑位有别，三档按同屏。","room":"客餐厅"},{"id":"I02","name":"电视固定架及安装","q":1,"u":"组","spec":"参考普通挂装239元加固定架83.8元。须核承重、孔距和搬运，随单赠送则扣回。","room":"客餐厅"},{"id":"I03","name":"薄型四门冰箱","q":1,"u":"台","spec":"预算参照约703mm宽薄型四门，图内为较宽占位样机。先给出实际门轴、通风空间、完全开门和抽屉取出净距，再定高柜。","room":"厨房"},{"id":"I04","name":"顶吸烟机与燃气灶","q":1,"u":"套","spec":"约75cm机体，先核柜洞、共用烟道风压、燃气类型、灶孔。风压不足须重选。","room":"厨房"},{"id":"I05","name":"16L燃气热水器","q":1,"u":"台","spec":"以可合规布置为前提，复核排烟、水压及两卫同时用水能力。","room":"厨房"},{"id":"I06","name":"烟灶及热水器安装辅材","q":1,"u":"批","spec":"烟管、止逆阀、阀门和常规接驳暂列，燃气表移位或特殊长烟管另报。","room":"厨房"},{"id":"I07","name":"洗衣机与热泵烘干机","q":1,"u":"组","spec":"两台叠放，约12kg洗＋10kg烘，机组参考高1719mm。机位净高约1820mm，须核叠架及防雨。","room":"阳台"},{"id":"I08","name":"叠放件、软管及安装","q":1,"u":"组","spec":"核连接件、排水和检修净空。须经厂家确认放置环境适用，露天或易淋雨时另核防护或改位。","room":"阳台"},{"id":"I09","name":"咖啡机","q":1,"u":"台","spec":"参考小型半自动，核41cm柜深与补水、蒸汽散热。","room":"餐厅玄关"},{"id":"I10","name":"无线长柄吸尘器","q":1,"u":"台","spec":"保留家政柜收纳和充电位，按基础无线款，已有可扣。","room":"家政区"},{"id":"I11","name":"电水壶与基础小件","q":1,"u":"批","spec":"含电水壶和台面基础置物挂杆，不含全套餐厨用品。","room":"厨房"},{"id":"J01","name":"客餐厅3匹挂机","q":1,"u":"台","spec":"华凌 KFR-72GW/N8HA1Pro 同档。先核外机位、电源、管路与实际热负荷。","room":"客餐厅"},{"id":"J02","name":"主卧1.5匹挂机","q":1,"u":"台","spec":"1.5匹壁挂变频冷暖，报现售机型及额定参数，核回风和检修。","room":"主卧套房"},{"id":"J03","name":"电竞房1.5匹挂机","q":1,"u":"台","spec":"1.5匹壁挂变频冷暖，双机散热另核，须核门扇上缘、门套和导风板扫过范围。","room":"双人电竞"},{"id":"J04","name":"次卧1匹挂机","q":1,"u":"台","spec":"康佳 KFR-25GW/N5B10 同档，四台一次到位。","room":"次卧"},{"id":"J05","name":"客餐厅安装暂列","q":1,"u":"台","spec":"空调常规安装增项暂留。按实际管长、开孔、室外平台和作业分别报价。","room":"客餐厅"},{"id":"J06","name":"主卧安装暂列","q":1,"u":"台","spec":"基本安装若免费，按实际增项合计填写。外机平台未核。","room":"主卧套房"},{"id":"J07","name":"电竞房安装暂列","q":1,"u":"台","spec":"复核管路、冷凝水与支架，不与水电或其他安装包重复。","room":"双人电竞"},{"id":"J08","name":"次卧安装暂列","q":1,"u":"台","spec":"包含本期安装，不计延后或预埋方案的差额。","room":"次卧"}],"nameMap":{"A":"基础施工与水电","B":"墙顶与地面","C":"六樘室内门","D":"洁具与淋浴","E":"定制柜与影音墙","F":"灯光与窗帘","G":"家具与软装","H":"双人电竞设备","I":"家电及安装","J":"四区空调"}}
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],{rows,nameMap}=data,
+ids=new Map(rows.map(x=>[x.id,x])),fmt=v=>Number(v).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}),round=n=>Math.round((n+1e-8)*100)/100,
+esc=s=>String(s??'').replace(/[<>\"'&]/g,t=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[t])),
+total=(a,f=x=>x)=>round(a.reduce((s,x)=>s+f(x),0)),
+own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),
+set=(k,v)=>$(k).textContent=v,
+saveFile=(filename,s,type='application/json')=>{
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)
+},
+csv=(name,a)=>saveFile(name,'\ufeff'+a.map(row=>row.map(t=>{let s=String(t??'');if(typeof t==='string'&&/^[\u0000-\u0020]*[=+@\x2d]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n'),'text/csv;charset=utf-8'),
+opts=Object.entries(nameMap).map(([id,t])=>`<option value="${id}">${id}　${t}</option>`).join(''),
+valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=9999999&&round(n)===n,
+ver='FENGHUA-13.1-105',
+byGroup=(k)=>rows.filter(x=>!k||x.id[0]===k),
+getStore=(key,init)=>{try{return JSON.parse(localStorage.getItem(key))??init()}catch{return init()}},
+keep=(key,obj)=>{try{localStorage.setItem(key,JSON.stringify(obj));return true}catch{return false}}
+function validate(b){
+ if(b?.version!==ver||typeof b.shop!=='string'||!b.shop.trim()||b.shop.length>70||typeof b.note!=='string'||b.note.length>1200||!b.lines||Array.isArray(b.lines)||!Object.keys(b.lines).length)throw Error('请核对单位名称和报价文件版本，至少需要一项有效金额。')
+ for(const [id,d] of Object.entries(b.lines)){
+  if(!ids.has(id)||!valid(d?.value)||typeof d.remark!=='string'||d.remark.length>300||typeof d.inc!=='string')throw Error(id+' 需要非负的整行价格，最多两位小数。')
+  if(d.inc&&(!ids.has(d.inc)||d.value!==0||!own(b.lines,d.inc)||!valid(b.lines[d.inc].value)||b.lines[d.inc].value<=0))throw Error(id+' 的归属项必须在同一份回单中有正数金额，本行总价应填 0。')
+  if(!d.value&&!d.inc&&!d.remark.trim())throw Error(id+' 填零时，请注明包含在哪项，或在备注说明免费原因。')
+ }
+ return b
+}
+
+const key=ver+'-shop',blank=()=>({version:ver,shop:'',note:'',lines:{}}),state=getStore(key,blank)
+$('company').value=state.shop
+$('note').value=state.note
+$('filter').innerHTML='<option value="">全部项目</option>'+opts
+$('tasks').innerHTML=rows.map(({id,q,u,name,spec})=>`<article id="r${id}"><div><h3>${id}　${name} <span>${q} ${u}</span></h3><p>${spec}</p></div>
+<div class="fields"><input type="number" step=".01" min="0" max="9999999" data-col="value" placeholder="整行总价" aria-label="${id}整行总价"><input maxlength="3" aria-label="${id}归属编号" placeholder="已含于" data-col="inc"><input data-col="remark" maxlength="300" aria-label="${id}备注" placeholder="品牌型号、数量差异、保修与另计项"></div></article>`).join('')
+const inputs=all('[data-col]')
+function fill(){for(const e of inputs)e.value=state.lines[e.closest('article').id.slice(1)]?.[e.dataset.col]??''}
+function changed(){
+ state.shop=$('company').value;state.note=$('note').value
+ let n=0,p=0
+ for(const d of Object.values(state.lines))if(valid(d.value)){n++;p+=d.value}
+ set('amount','已报 '+n+' 项　¥'+fmt(p))
+ set('notice',keep(key,state)?'仅保存在本机浏览器。导出回单后自行交给业主。':'当前无法本地保存，请及时导出。')
+}
+function update(){
+ for(const r of rows){
+  const d=state.lines[r.id],find=$('query').value.trim().toLowerCase()
+  $('r'+r.id).hidden=!!(($('filter').value&&r.id[0]!==$('filter').value)||($('missing').checked&&valid(d?.value))||(![r.id,r.name,r.room,r.spec].join(' ').toLowerCase().includes(find)))
+ }
+ let n=all('article:not([hidden])').length
+ set('qty',n+' 项可见');$('no').hidden=!!n
+}
+function parse(){
+ const out=blank();out.shop=state.shop.trim();out.note=state.note
+ if(inputs.some(e=>!e.validity.valid))throw Error('有无效金额，请填非负数字，最多两位小数。')
+ for(const [id,d] of Object.entries(state.lines)){
+  if(d.value==null){if(d.inc||d.remark.trim())throw Error(id+' 有归属或备注但未填金额。已含于其他项时填 0。'); continue}
+  out.lines[id]=d
+ }
+ return validate(out)
+}
+$('tasks').oninput=e=>{
+ let k=e.target.dataset.col;if(!k)return
+ const id=e.target.closest('article').id.slice(1),v=e.target.value,d=state.lines[id]??={value:null,inc:'',remark:''}
+ d[k]=k==='value'?(v===''?null:Number(v)):k==='inc'?v.trim().toUpperCase():v
+ if(d.value===null&&!d.inc&&!d.remark)delete state.lines[id]
+ changed()
+}
+$('filter').onchange=$('missing').onchange=$('query').oninput=update
+$('company').oninput=$('note').oninput=changed
+$('send').onclick=()=>{try{const order=parse();saveFile('奉化报价_'+order.shop+'.json',JSON.stringify(order,null,2));set('notice','回单已生成，含所有已报项目。请将下载的 JSON 文件交给业主。')}catch(e){set('notice',e.message)}}
+$('sheet').onclick=()=>{try{const x=parse();csv('报价_'+x.shop+'.csv',[['单位',x.shop],['说明',x.note],['编号','名称','参考量','单位','整行含税送装价','已含于','备注'],...rows.map(r=>[r.id,r.name,r.q,r.u,x.lines[r.id]?.value??'',x.lines[r.id]?.inc,x.lines[r.id]?.remark]),['合计','','','',total(Object.values(x.lines),d=>d.value)]])}catch(e){set('notice',e.message)}}
+$('paper').onclick=()=>print()
+let snap
+$('clear').onclick=()=>{snap=JSON.stringify(state);Object.assign(state,blank());$('company').value=$('note').value='';fill();changed();update();$('undo').hidden=false}
+$('undo').onclick=()=>{Object.assign(state,JSON.parse(snap));$('company').value=state.shop;$('note').value=state.note;fill();changed();update();$('undo').hidden=true}
+fill();changed();update()
+</script></html>
